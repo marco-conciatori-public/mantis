@@ -1,0 +1,319 @@
+---
+layout: default
+title: "Mantis - AI & Autonomy"
+nav_parent: capabilities.html
+---
+
+<div class="container mx-auto px-4 py-8">
+    {% include capability_tabs.html %}
+    <div class="lg:grid lg:grid-cols-12 lg:gap-8">
+
+        <!-- Side Navigation (Sticky on large screens) -->
+        <aside class="hidden lg:block lg:col-span-2 lg:sticky lg:top-24 self-start">
+            <nav class="side-panel">
+                <h4 class="element-title">AI &amp; Autonomy</h4>
+                <ul class="space-y-2" id="side-nav-links">
+                    <li><a href="#computer-vision" class="side-nav-link">Computer Vision</a></li>
+                    <li><a href="#autonomous-agent-vision" class="side-nav-link">Autonomous Agent (Vision)</a></li>
+                    <li><a href="#headlight" class="side-nav-link">Headlight</a></li>
+                    <li><a href="#voice-interaction" class="side-nav-link">Voice Interaction</a></li>
+                    <li><a href="#autonomous-agent-sound" class="side-nav-link">Autonomous Agent (Sound)</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="lg:col-span-10">
+            <div class="content-panel">
+                <h1 class="page-title">AI &amp; Autonomy</h1>
+                <p class="page-intro max-w-5xl">
+                    What Mantis does on its own: it recognises objects with YOLO on its neural accelerator, follows a
+                    target, lights its way in the dark, and understands spoken requests with Gemini.
+                </p>
+
+                <!-- Computer Vision Section -->
+                <section id="computer-vision" class="standard-section">
+                    <h3 class="section-title">Computer Vision</h3>
+                    <div class="grid md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-7">
+                            <p class="standard-text">
+                                Mantis is equipped with a frontal camera that allows it to see its surroundings and uses
+                                <a href="https://docs.ultralytics.com/" class="standard-link">YOLO
+                                    (You Only Look Once)</a> to detect objects in real time. YOLO models can detect about 80
+                                different categories including people, animals, vehicles, tools, toys, electronic devices, etc.
+                                It is free and works very well. It is also relatively easy to fine-tune models, so you can
+                                customize it to your needs.
+                            </p>
+                            <p class="standard-text">
+                                The model runs on the robot itself, on the RDK X3's own neural accelerator (BPU): a YOLOv8s
+                                model, converted with the board maker's toolchain, examines a camera image in about 0.2
+                                seconds. It went a long way to get here: YOLO on the main processor alone took over 20
+                                seconds per image, and the Coral USB Accelerator (with YOLO11 models converted for it) about
+                                1.7 seconds. At 0.2 seconds the robot no longer has to stop to look: it can follow a target
+                                while moving (see the next section).
+                            </p>
+                            <p class="standard-text">
+                                The older models are still on the robot and can be selected at runtime: YOLO11 small,
+                                medium and large for the Coral accelerator, and a standard YOLO11 small for the main
+                                processor. You can also add your own models, as long as they are in one of these formats.
+                            </p>
+                        </div>
+                        <div class="md:col-span-5">
+                            <img loading="lazy" src="assets/capabilities/yolo_capabilities.png" alt="YOLO Capabilities" class="rounded-lg w-full h-auto object-contain">
+                        </div>
+                    </div>
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                        <div class="overflow-hidden p-4">
+                            <h4 class="element-title">YOLO object recognition example</h4>
+                            <iframe loading="lazy"
+                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=yolo_example_intocg&profile=cld-default"
+                                    width="640"
+                                    height="360"
+                                    title="YOLO object detection"
+                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
+                                    allow="fullscreen; encrypted-media; gyroscope"
+                                    allowfullscreen
+                            ></iframe>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="standard-hr">
+                <!-- Autonomous Agent (Vision) -->
+                <section id="autonomous-agent-vision" class="standard-section">
+                    <h3 class="section-title">Autonomous Agent (Vision)</h3>
+                    <div class="grid md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-7">
+                            <p class="standard-text">
+                                Mantis can autonomously navigate its environment using computer vision (the YOLO models
+                                described before). In this mode, the robot uses the camera to search for a specific target (must
+                                be chosen among the 80 categories supported by YOLO), and then moves toward it. The search is a
+                                rotation in place, toward the side where the target was last seen.
+                            </p>
+                            <p class="standard-text">
+                                With the model on the neural accelerator the robot tracks the target continuously: it keeps
+                                moving while it looks, with a new steering command for every image (4 to 5 per second). The
+                                further the target is from the centre of the image, the more it turns and the slower it
+                                advances. When the target is centred and close, the robot stops, plays a short jingle and
+                                goes back to user-controlled mode. When the image is dark, the
+                                <a href="#headlight" class="standard-link">headlight</a> turns on by itself.
+                                With the slower models (Coral or main processor) it falls back to the old way: stop, look,
+                                then move.
+                            </p>
+                            <p class="standard-text"><strong>Note 1:</strong> if a 2-color led is properly
+                                connected to the GPIO pins, it will stay red while the robot is "thinking" (examining a
+                                frame). After each frame it will blink green if the target is found, orange otherwise.
+                            </p>
+                            <p class="standard-text"><strong>Note 2:</strong> if the lidar is connected,
+                                the robot measures the distance to the target and stops when it is close enough (about
+                                40 cm). If the lidar is not connected, it will keep going until it
+                                collides with the target, or the target is not recognised anymore (it often happens
+                                because it can't fit in the camera images at close distances).
+                            </p>
+                            <p class="standard-text">
+                                The YOLO model used by the Autonomous Agent can be changed at runtime with the controller: it
+                                cycles through the models present in a specific folder, so that you can add and remove
+                                models as you wish. The target can also be changed at runtime, by pressing a button
+                                on the controller, which cycles through the categories supported by YOLO. For convenience,
+                                you can specify a subset of categories in the configuration file, so that you don't have to
+                                cycle through all 80 categories.
+                            </p>
+                        </div>
+                        <div class="md:col-span-5">
+                            <h4 class="element-title">Following a person (neural accelerator)</h4>
+                            <iframe loading="lazy"
+                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=VID_20261202_214643004_qg32s4_dsmkri&profile=cld-default"
+                                    width="360"
+                                    height="640"
+                                    title="Autonomous agent following a person, with continuous tracking on the neural accelerator"
+                                    style="display: block; height: min(80vh, 640px); width: auto; max-width: 100%; aspect-ratio: 1080 / 1920; margin: 0 auto;"
+                                    allow="fullscreen; encrypted-media; gyroscope"
+                                    allowfullscreen
+                            ></iframe>
+                            <p class="standard-text mt-4">
+                                Continuous tracking in a dim room: the robot keeps steering toward me while it moves, with
+                                the headlight on.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                        <div class="overflow-hidden p-4">
+                            <h4 class="element-title">Search cat (lidar active, older stop-look-move)</h4>
+                            <iframe loading="lazy"
+                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=vision_agent_lidar_y7uaq2&profile=cld-default"
+                                    width="640"
+                                    height="360"
+                                    title="Autonomous agent (vision) with lidar"
+                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
+                                    allow="fullscreen; encrypted-media; gyroscope"
+                                    allowfullscreen
+                            ></iframe>
+                        </div>
+                        <div class="overflow-hidden p-4">
+                            <h4 class="element-title">Search cat (lidar inactive, older stop-look-move)</h4>
+                            <iframe loading="lazy"
+                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=vision_agent_no_lidar_ebxe74&profile=cld-default"
+                                    width="640"
+                                    height="360"
+                                    title="Autonomous agent (vision) without lidar"
+                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
+                                    allow="fullscreen; encrypted-media; gyroscope"
+                                    allowfullscreen
+                            ></iframe>
+                        </div>
+                        <div class="overflow-hidden p-4">
+                            <h4 class="element-title">Front camera</h4>
+                            <img loading="lazy" src="https://res.cloudinary.com/dywsmv4ow/image/upload/f_auto,q_auto/v1796762295/frontal_camera_ur442q_cigoj8.jpg" alt="Forward Camera" class="rounded-lg w-full h-auto object-contain">
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="standard-hr">
+                <!-- Headlight -->
+                <section id="headlight" class="standard-section">
+                    <h3 class="section-title">Headlight</h3>
+                    <div class="grid md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-7">
+                            <p class="standard-text">
+                                An LED strip next to the front camera lights up the scene, so the object detection keeps
+                                working in dim rooms. It can be switched on and off with the controller, the apps and the
+                                touch panel, and in autonomous mode it turns on by itself when the camera image is dark.
+                                You can see it at work in the video of the
+                                <a href="#autonomous-agent-vision" class="standard-link">Autonomous Agent (Vision)</a>.
+                            </p>
+                        </div>
+                        <div class="md:col-span-5">
+                            <img loading="lazy" src="https://res.cloudinary.com/dywsmv4ow/video/upload/so_16,w_800,f_auto,q_auto/v1796762243/VID_20261202_214643004_qg32s4_dsmkri.jpg" alt="The robot in a dim room, its headlight lighting up the floor in front of it" class="rounded-lg w-full h-auto max-h-[450px] object-contain">
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="standard-hr">
+                <!-- Voice Interaction -->
+                <section id="voice-interaction" class="standard-section">
+                    <h3 class="section-title">Voice Interaction</h3>
+                    <div class="grid md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-8">
+                            <p class="standard-text">
+                                Mantis can interact with the user via spoken commands. It works like a walkie-talkie: hold a
+                                button while you speak, release it when you are done (the X button of the PS2 controller, or
+                                the A button in the phone and VR apps, which use the phone's or the headset's own
+                                microphone). It understands natural language (many languages are supported) and can:
+                            </p>
+                            <ul class="first-level">
+                                <li>respond out loud (often it responds in English unless explicitly asked to do it in a
+                                    different language), through the robot's speakers, or through the app if the question
+                                    came from the app.</li>
+                                <li>execute various robot functions. E.g. move the robot (you can specify direction, velocity
+                                    and duration), move the arm and the gripper (with intuitive commands like "a bit higher"),
+                                    change mode and target, sound the buzzer, increase/decrease max speed...</li>
+                                <li>look through the robotic arm's camera when a question or a command needs it, and check
+                                    the result of its own actions: for a command like "move toward the bottle", it looks,
+                                    moves, then looks again, a few times if needed.</li>
+                            </ul>
+                            <p class="standard-text">
+                                The voice is recorded with the ReSpeaker Mic Array v2.0 on the RDK X3, and sent over the cable
+                                to the Jetson, which runs the voice interaction. It is powered by Google's
+                                <a href="https://ai.google.dev/gemini-api/docs" class="standard-link">Gemini API</a>: one model
+                                understands the request and decides what to do, another turns the answer into speech.
+                                Each time the robot is powered on, it is a new session, but within the session it has memory of
+                                the conversation, so you can ask follow-up questions, and it will remember what you said before.
+                            </p>
+                            <p class="standard-text">
+                                <strong>Note 1:</strong> this capability requires internet connection, since the models are not
+                                hosted locally on the robot.
+                            </p>
+                            <p class="standard-text">
+                                <strong>Note 2:</strong> you will need to create an account and put your API key on the robot
+                                to use this feature. With the free tier, you have a limited number of requests per minute and
+                                per day (about 20 a day per model), so it is usable for light use. When a limit is reached,
+                                the robot says so with a pre-recorded message, and tells you again when it is available.
+                            </p>
+                        </div>
+                        <div class="md:col-span-4">
+                            <img loading="lazy" src="assets/capabilities/speakers_and_microphone.jpg" alt="Voice Interaction" class="rounded-lg w-full h-auto object-contain">
+                        </div>
+                    </div>
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="overflow-hidden p-4">
+                            <h4 class="element-title">Talk and move</h4>
+                            <iframe loading="lazy"
+                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=voice_interaction_generic_correction_uct9qd&profile=cld-default"
+                                    width="640"
+                                    height="360"
+                                    title="Respond and move"
+                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
+                                    allow="fullscreen; encrypted-media; gyroscope"
+                                    allowfullscreen
+                            ></iframe>
+                        </div>
+                        <div class="overflow-hidden p-4">
+                            <h4 class="element-title">Control arm</h4>
+                            <iframe loading="lazy"
+                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=voice_interaction_arm_short_bhuerw&profile=cld-default"
+                                    width="640"
+                                    height="360"
+                                    title="Control arm"
+                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
+                                    allow="fullscreen; encrypted-media; gyroscope"
+                                    allowfullscreen
+                            ></iframe>
+                        </div>
+                        <div class="overflow-hidden p-4">
+                            <h4 class="element-title">Camera interaction</h4>
+                            <iframe loading="lazy"
+                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=voice_interaction_camera_collage_z1rfcm&profile=cld-default"
+                                    width="640"
+                                    height="360"
+                                    title="Camera interaction"
+                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
+                                    allow="fullscreen; encrypted-media; gyroscope"
+                                    allowfullscreen
+                            ></iframe>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="standard-hr">
+                <!-- Autonomous Agent (Sound) -->
+                <section id="autonomous-agent-sound" class="standard-section">
+                    <h3 class="section-title">Autonomous Agent (Sound)</h3>
+                    <div class="grid md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-7">
+                            <p class="standard-text">
+                                In this mode, the robot autonomously goes toward the nearest sound source. It uses the
+                                ReSpeaker Mic Array v2.0 to detect the sound direction, and then moves toward it.
+                            </p>
+                            <p class="standard-text"><strong>Currently disabled:</strong> this mode is switched off in
+                                the code for now. I plan to bring it back, reacting only to voices, so that it stops following
+                                its own motors (see the note below).
+                            </p>
+                            <p class="standard-text"><strong>Note:</strong> sounds need to be continuous and loud
+                                enough to surpass the noise generated by the robot itself. Otherwise, the robot will start
+                                following its own motors, making it just spin in place.
+                            </p>
+                        </div>
+                        <div class="md:col-span-5">
+                            <img loading="lazy" src="assets/hardware/microphone.png" alt="ReSpeaker Mic Array v2.0" class="rounded-lg w-full h-auto max-h-[350px] object-contain">
+                        </div>
+                    </div>
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                        <div class="overflow-hidden p-4">
+                            <h4 class="element-title">Chase sound source</h4>
+                            <iframe loading="lazy"
+                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=VID_20250329_162817_oskaac&profile=cld-default"
+                                    width="640"
+                                    height="360"
+                                    title="Autonomous agent (sound)"
+                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
+                                    allow="fullscreen; encrypted-media; gyroscope"
+                                    allowfullscreen
+                            ></iframe>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+</div>

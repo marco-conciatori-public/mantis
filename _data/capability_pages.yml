@@ -1,0 +1,10 @@
+# The capability pages, in the order of the tab strip on top of each of them
+# (_includes/capability_tabs.html). The overview is capabilities.html.
+- file: capabilities.html
+  label: Overview
+- file: movement.html
+  label: Movement
+- file: autonomy.html
+  label: AI & Autonomy
+- file: interfaces.html
+  label: Interfaces

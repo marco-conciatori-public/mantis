@@ -3,685 +3,144 @@ layout: default
 title: "Mantis - Capabilities"
 ---
 
-<!-- Main Page Layout with Side Menu -->
+<!-- Capabilities overview: one card per capability, grouped like the pages that hold them
+     (movement.html, autonomy.html, interfaces.html). Each card links to its section there. -->
 <div class="container mx-auto px-4 py-8">
-    <div class="lg:grid lg:grid-cols-12 lg:gap-8">
+    {% include capability_tabs.html %}
+    <div class="content-panel">
+        <h1 class="page-title">What Mantis Can Do</h1>
+        <p class="page-intro max-w-5xl">
+            Mantis drives in any direction, reaches with a 6 DoF arm, recognises objects on its own neural accelerator
+            and talks through Gemini. It can be driven with a controller, a phone or a VR headset, and has a touch
+            screen of its own. Each card opens the full description, with videos; the tabs above open a whole group.
+        </p>
 
-        <!-- Side Navigation (Sticky on large screens) -->
-        <aside class="hidden lg:block lg:col-span-2 lg:sticky lg:top-24 self-start">
-            <nav class="side-panel">
-                <h4 class="element-title">Capabilities</h4>
-                <ul class="space-y-2" id="side-nav-links">
-                    <li><a href="#omnidirectional-movement" class="side-nav-link">Omnidirectional Movement</a></li>
-                    <li><a href="#robotic-arm" class="side-nav-link">Robotic Arm</a></li>
-                    <li><a href="#computer-vision" class="side-nav-link">Computer Vision</a></li>
-                    <li><a href="#autonomous-agent-vision" class="side-nav-link">Autonomous Agent (Vision)</a></li>
-                    <li><a href="#autonomous-agent-sound" class="side-nav-link">Autonomous Agent (Sound)</a></li>
-                    <li><a href="#voice-interaction" class="side-nav-link">Voice Interaction</a></li>
-                    <li><a href="#obstacle-avoidance" class="side-nav-link">Obstacle Avoidance</a></li>
-                    <li><a href="#vr-connection" class="side-nav-link">VR Connection</a></li>
-                    <li><a href="#mobile-app" class="side-nav-link">Smartphone App</a></li>
-                    <li><a href="#touch-panel" class="side-nav-link">Touch Panel</a></li>
-                    <li><a href="#headlight" class="side-nav-link">Headlight</a></li>
-                    <li><a href="#body-buttons" class="side-nav-link">Body Buttons &amp; Shutdown</a></li>
-                </ul>
-            </nav>
-        </aside>
-
-        <!-- Main Content -->
-        <main class="lg:col-span-10">
-            <div class="content-panel">
-                <h1 class="page-title">What Mantis Can Do</h1>
-
-                <!-- Movement Section -->
-                <section id="omnidirectional-movement" class="standard-section">
-                    <h3 class="section-title">Omnidirectional Movement</h3>
-                    <div class="grid md:grid-cols-12 gap-8 items-center">
-                        <div class="md:col-span-7">
-                            <p class="standard-text">
-                                Mantis has four mecanum wheels, which grant it the ability to move forward, backward, sideways,
-                                and rotate on the spot. This omnidirectional movement allows it to navigate tight spaces and
-                                complex environments with ease. Mecanum wheels work best on surfaces that are not too smooth,
-                                nor too uneven.
-                            </p>
-                            <p class="standard-text">
-                                For precise control, the speed can be adjusted in real time between 10% and 100% of the maximum
-                                velocity using the controller.
-                                This affects all form of movement, including autonomous navigation and arm speed.
-                            </p>
-                        </div>
-                        <div class="md:col-span-5">
-                            <img loading="lazy" src="assets/capabilities/mecanum_wheels.png" alt="Mantis Omnidirectional Wheels" class="rounded-lg w-full h-auto object-contain">
-                        </div>
+        <section id="movement" class="standard-section">
+            <h3 class="section-title">Movement</h3>
+            <p class="standard-text max-w-5xl mb-6">
+                Wheels, arm and lidar, all on the <a href="movement.html" class="standard-link">Movement</a> page.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <a href="movement.html#omnidirectional-movement" class="capability-card">
+                    <img loading="lazy" src="assets/capabilities/mecanum_wheels.png" alt="">
+                    <div class="capability-card-body">
+                        <h4 class="capability-card-title">Omnidirectional Movement</h4>
+                        <p class="capability-card-text">Four mecanum wheels: forward, sideways, diagonally or turning on
+                            the spot, at a top speed set live from 10% to 100%.</p>
                     </div>
-                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-                        <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Mecanum wheels</h4>
-                            <iframe loading="lazy"
-                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=movement_short_o9zp8a&profile=cld-default"
-                                    width="640"
-                                    height="360"
-                                    title="Mecanum wheels"
-                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
-                                    allow="fullscreen; encrypted-media; gyroscope"
-                                    allowfullscreen
-                            ></iframe>
-                        </div>
-                        <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Change max speed</h4>
-                            <iframe loading="lazy"
-                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=change_max_speed_fghv2h&profile=cld-default"
-                                    width="640"
-                                    height="360"
-                                    title="Change max speed"
-                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
-                                    allow="fullscreen; encrypted-media; gyroscope"
-                                    allowfullscreen
-                            ></iframe>
-                        </div>
+                </a>
+                <a href="movement.html#robotic-arm" class="capability-card">
+                    <img loading="lazy" src="assets/hardware/robotic_arm.png" alt="">
+                    <div class="capability-card-body">
+                        <h4 class="capability-card-title">Robotic Arm</h4>
+                        <p class="capability-card-text">Six motors, three ways to drive them: one by one, by moving the
+                            gripper in space (inverse kinematics), or between memorised poses.</p>
                     </div>
-                </section>
-                
-                <hr class="standard-hr">
-                <!-- Arm Movement Section -->
-                <section id="robotic-arm" class="standard-section">
-                    <h3 class="section-title">Robotic Arm</h3>
-                    <div class="grid md:grid-cols-12 gap-8 items-center">
-                        <div class="md:col-span-8">
-                            <p class="standard-text">
-                                The robotic arm has 6 motors, giving it 6 Degrees of Freedom (DoF), which allows it to reach a
-                                wide range of positions and orientations. The 1st motor controls the base rotation, motors 2, 3
-                                and 4 can bend the arm at different points, the 5th motor controls the gripper rotation, and the
-                                6th motor opens and closes the gripper.
-                                <br>
-                                The arm has three different control modes.</p>
-                            <ul class="first-level">
-                                <li><strong>Direct motor control:</strong> control each motor individually using the
-                                    controller. It is not very intuitive, since you need 2 buttons or 1 rocker for each
-                                    motor (forward and backward movements), for a total of 12 buttons.</li>
-                                <li><strong>Inverse kinematics:</strong> in this mode, you control the position of the
-                                    gripper (up-down, left-right, forward-backward), and an algorithm calculates the motor
-                                    movements necessary to reach that position. It is more intuitive to use, and requires
-                                    fewer buttons (10 instead of 12). That is because the 4 controls for motors 1 to 4 are
-                                    substituted with controls for the 3 axes of a 3D position in space. The first version
-                                    used a generic solver (the
-                                    <a href="https://ikpy.readthedocs.io/en/latest/ikpy.html" class="standard-link">IKPy library</a>),
-                                    which was noticeably slow on the robot's computer. Now the robot uses exact formulas
-                                    written for this specific arm, which take no noticeable time, and the joystick sets the
-                                    speed of the gripper, which all the motors follow together (resolved-rate control).</li>
-                                <li><strong>Memorized positions:</strong> the arm can move between memorized positions.
-                                    There are 3 buttons on the controller that can be used to memorize and recall
-                                    positions (they start with predefined, useful positions: folded, forward and vertical,
-                                    which can be overwritten). A long press memorizes the current position, while a click
-                                    makes the arm reach the memorized position.</li>
-                            </ul>
-                            <p class="standard-text">
-                                Finally, it is possible to unlock the arm motors with the
-                                controller, so that it can be moved manually (for example to memorize a position).
-                                The arm is automatically extended forward when you start using it, and folded back when
-                                you stop using it. This is done to save space and avoid collisions with the environment.
-                            </p>
-                        </div>
-                        <div class="md:col-span-4">
-                            <img loading="lazy" src="assets/hardware/robotic_arm.png" alt="Mantis Robotic Arm" class="rounded-lg w-full h-auto object-contain">
-                        </div>
+                </a>
+                <a href="movement.html#obstacle-avoidance" class="capability-card">
+                    <img loading="lazy" src="assets/hardware/lidar.png" alt="">
+                    <div class="capability-card-body">
+                        <h4 class="capability-card-title">Obstacle Avoidance</h4>
+                        <p class="capability-card-text">The lidar stops the robot, with a beep, before it drives into
+                            something.</p>
                     </div>
-                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Forward kinematics</h4>
-                            <iframe loading="lazy"
-                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=robotic_arm_mqmijm&profile=cld-default"
-                                    width="640"
-                                    height="360"
-                                    title="Forward kinematics"
-                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
-                                    allow="fullscreen; encrypted-media; gyroscope"
-                                    allowfullscreen
-                            ></iframe>
-                        </div>
-                        <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Inverse kinematics</h4>
-                            <iframe loading="lazy"
-                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=inverse_kinematics_ktnd1s&profile=cld-default"
-                                    width="640"
-                                    height="360"
-                                    title="Inverse kinematics"
-                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
-                                    allow="fullscreen; encrypted-media; gyroscope"
-                                    allowfullscreen
-                            ></iframe>
-                        </div>
-                        <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Memorized positions</h4>
-                            <iframe loading="lazy"
-                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=arm_memorized_positions_few1rc&profile=cld-default"
-                                    width="640"
-                                    height="360"
-                                    title="Memorized positions"
-                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
-                                    allow="fullscreen; encrypted-media; gyroscope"
-                                    allowfullscreen
-                            ></iframe>
-                        </div>
-                    </div>
-                </section>
-
-                <hr class="standard-hr">
-                <!-- Computer Vision Section -->
-                <section id="computer-vision" class="standard-section">
-                    <h3 class="section-title">Computer Vision</h3>
-                    <div class="grid md:grid-cols-12 gap-8 items-center">
-                        <div class="md:col-span-7">
-                            <p class="standard-text">
-                                Mantis is equipped with a frontal camera that allows it to see its surroundings and uses
-                                <a href="https://docs.ultralytics.com/" class="standard-link">YOLO
-                                    (You Only Look Once)</a> to detect objects in real time. YOLO models can detect about 80
-                                different categories including people, animals, vehicles, tools, toys, electronic devices, etc.
-                                It is free and works very well. It is also relatively easy to fine-tune models, so you can
-                                customize it to your needs.
-                            </p>
-                            <p class="standard-text">
-                                The model runs on the robot itself, on the RDK X3's own neural accelerator (BPU): a YOLOv8s
-                                model, converted with the board maker's toolchain, examines a camera image in about 0.2
-                                seconds. It went a long way to get here: YOLO on the main processor alone took over 20
-                                seconds per image, and the Coral USB Accelerator (with YOLO11 models converted for it) about
-                                1.7 seconds. At 0.2 seconds the robot no longer has to stop to look: it can follow a target
-                                while moving (see the next section).
-                            </p>
-                            <p class="standard-text">
-                                The older models are still on the robot and can be selected at runtime: YOLO11 small,
-                                medium and large for the Coral accelerator, and a standard YOLO11 small for the main
-                                processor. You can also add your own models, as long as they are in one of these formats.
-                            </p>
-                        </div>
-                        <div class="md:col-span-5">
-                            <img loading="lazy" src="assets/capabilities/yolo_capabilities.png" alt="YOLO Capabilities" class="rounded-lg w-full h-auto object-contain">
-                        </div>
-                    </div>
-                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-                        <div class="overflow-hidden p-4">
-                            <h4 class="element-title">YOLO object recognition example</h4>
-                            <iframe loading="lazy"
-                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=yolo_example_intocg&profile=cld-default"
-                                    width="640"
-                                    height="360"
-                                    title="YOLO object detection"
-                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
-                                    allow="fullscreen; encrypted-media; gyroscope"
-                                    allowfullscreen
-                            ></iframe>
-                        </div>
-                    </div>
-                </section>
-
-                <hr class="standard-hr">
-                <!-- Autonomous Agent (Vision) -->
-                <section id="autonomous-agent-vision" class="standard-section">
-                    <h3 class="section-title">Autonomous Agent (Vision)</h3>
-                    <div class="grid md:grid-cols-12 gap-8 items-center">
-                        <div class="md:col-span-7">
-                            <p class="standard-text">
-                                Mantis can autonomously navigate its environment using computer vision (the YOLO models
-                                described before). In this mode, the robot uses the camera to search for a specific target (must
-                                be chosen among the 80 categories supported by YOLO), and then moves toward it. The search is a
-                                rotation in place, toward the side where the target was last seen.
-                            </p>
-                            <p class="standard-text">
-                                With the model on the neural accelerator the robot tracks the target continuously: it keeps
-                                moving while it looks, with a new steering command for every image (4 to 5 per second). The
-                                further the target is from the centre of the image, the more it turns and the slower it
-                                advances. When the target is centred and close, the robot stops, plays a short jingle and
-                                goes back to user-controlled mode. When the image is dark, the
-                                <a href="#headlight" class="standard-link">headlight</a> turns on by itself.
-                                With the slower models (Coral or main processor) it falls back to the old way: stop, look,
-                                then move.
-                            </p>
-                            <p class="standard-text"><strong>Note 1:</strong> if a 2-color led is properly
-                                connected to the GPIO pins, it will stay red while the robot is "thinking" (examining a
-                                frame). After each frame it will blink green if the target is found, orange otherwise.
-                            </p>
-                            <p class="standard-text"><strong>Note 2:</strong> if the lidar is connected,
-                                the robot measures the distance to the target and stops when it is close enough (about
-                                40 cm). If the lidar is not connected, it will keep going until it
-                                collides with the target, or the target is not recognised anymore (it often happens
-                                because it can't fit in the camera images at close distances).
-                            </p>
-                            <p class="standard-text">
-                                The YOLO model used by the Autonomous Agent can be changed at runtime with the controller: it
-                                cycles through the models present in a specific folder, so that you can add and remove
-                                models as you wish. The target can also be changed at runtime, by pressing a button
-                                on the controller, which cycles through the categories supported by YOLO. For convenience,
-                                you can specify a subset of categories in the configuration file, so that you don't have to
-                                cycle through all 80 categories.
-                            </p>
-                        </div>
-                        <div class="md:col-span-5">
-                            <h4 class="element-title">Following a person (neural accelerator)</h4>
-                            <iframe loading="lazy"
-                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=VID_20261202_214643004_qg32s4_dsmkri&profile=cld-default"
-                                    width="360"
-                                    height="640"
-                                    title="Autonomous agent following a person, with continuous tracking on the neural accelerator"
-                                    style="display: block; height: min(80vh, 640px); width: auto; max-width: 100%; aspect-ratio: 1080 / 1920; margin: 0 auto;"
-                                    allow="fullscreen; encrypted-media; gyroscope"
-                                    allowfullscreen
-                            ></iframe>
-                            <p class="standard-text mt-4">
-                                Continuous tracking in a dim room: the robot keeps steering toward me while it moves, with
-                                the headlight on.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-                        <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Search cat (lidar active, older stop-look-move)</h4>
-                            <iframe loading="lazy"
-                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=vision_agent_lidar_y7uaq2&profile=cld-default"
-                                    width="640"
-                                    height="360"
-                                    title="Autonomous agent (vision) with lidar"
-                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
-                                    allow="fullscreen; encrypted-media; gyroscope"
-                                    allowfullscreen
-                            ></iframe>
-                        </div>
-                        <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Search cat (lidar inactive, older stop-look-move)</h4>
-                            <iframe loading="lazy"
-                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=vision_agent_no_lidar_ebxe74&profile=cld-default"
-                                    width="640"
-                                    height="360"
-                                    title="Autonomous agent (vision) without lidar"
-                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
-                                    allow="fullscreen; encrypted-media; gyroscope"
-                                    allowfullscreen
-                            ></iframe>
-                        </div>
-                        <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Front camera</h4>
-                            <img loading="lazy" src="https://res.cloudinary.com/dywsmv4ow/image/upload/f_auto,q_auto/v1796762295/frontal_camera_ur442q_cigoj8.jpg" alt="Forward Camera" class="rounded-lg w-full h-auto object-contain">
-                        </div>
-                    </div>
-                </section>
-
-                <hr class="standard-hr">
-                <!-- Autonomous Agent (Sound) -->
-                <section id="autonomous-agent-sound" class="standard-section">
-                    <h3 class="section-title">Autonomous Agent (Sound)</h3>
-                    <div class="grid md:grid-cols-12 gap-8 items-center">
-                        <div class="md:col-span-7">
-                            <p class="standard-text">
-                                In this mode, the robot autonomously goes toward the nearest sound source. It uses the
-                                ReSpeaker Mic Array v2.0 to detect the sound direction, and then moves toward it.
-                            </p>
-                            <p class="standard-text"><strong>Currently disabled:</strong> this mode is switched off in
-                                the code for now. I plan to bring it back, reacting only to voices, so that it stops following
-                                its own motors (see the note below).
-                            </p>
-                            <p class="standard-text"><strong>Note:</strong> sounds need to be continuous and loud
-                                enough to surpass the noise generated by the robot itself. Otherwise, the robot will start
-                                following its own motors, making it just spin in place.
-                            </p>
-                        </div>
-                        <div class="md:col-span-5">
-                            <img loading="lazy" src="assets/hardware/microphone.png" alt="ReSpeaker Mic Array v2.0" class="rounded-lg w-full h-auto max-h-[350px] object-contain">
-                        </div>
-                    </div>
-                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-                        <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Chase sound source</h4>
-                            <iframe loading="lazy"
-                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=VID_20250329_162817_oskaac&profile=cld-default"
-                                    width="640"
-                                    height="360"
-                                    title="Autonomous agent (sound)"
-                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
-                                    allow="fullscreen; encrypted-media; gyroscope"
-                                    allowfullscreen
-                            ></iframe>
-                        </div>
-                    </div>
-                </section>
-
-                <hr class="standard-hr">
-                <!-- Voice Interaction -->
-                <section id="voice-interaction" class="standard-section">
-                    <h3 class="section-title">Voice Interaction</h3>
-                    <div class="grid md:grid-cols-12 gap-8 items-center">
-                        <div class="md:col-span-8">
-                            <p class="standard-text">
-                                Mantis can interact with the user via spoken commands. It works like a walkie-talkie: hold a
-                                button while you speak, release it when you are done (the X button of the PS2 controller, or
-                                the A button in the phone and VR apps, which use the phone's or the headset's own
-                                microphone). It understands natural language (many languages are supported) and can:
-                            </p>
-                            <ul class="first-level">
-                                <li>respond out loud (often it responds in English unless explicitly asked to do it in a
-                                    different language), through the robot's speakers, or through the app if the question
-                                    came from the app.</li>
-                                <li>execute various robot functions. E.g. move the robot (you can specify direction, velocity
-                                    and duration), move the arm and the gripper (with intuitive commands like "a bit higher"),
-                                    change mode and target, sound the buzzer, increase/decrease max speed...</li>
-                                <li>look through the robotic arm's camera when a question or a command needs it, and check
-                                    the result of its own actions: for a command like "move toward the bottle", it looks,
-                                    moves, then looks again, a few times if needed.</li>
-                            </ul>
-                            <p class="standard-text">
-                                The voice is recorded with the ReSpeaker Mic Array v2.0 on the RDK X3, and sent over the cable
-                                to the Jetson, which runs the voice interaction. It is powered by Google's
-                                <a href="https://ai.google.dev/gemini-api/docs" class="standard-link">Gemini API</a>: one model
-                                understands the request and decides what to do, another turns the answer into speech.
-                                Each time the robot is powered on, it is a new session, but within the session it has memory of
-                                the conversation, so you can ask follow-up questions, and it will remember what you said before.
-                            </p>
-                            <p class="standard-text">
-                                <strong>Note 1:</strong> this capability requires internet connection, since the models are not
-                                hosted locally on the robot.
-                            </p>
-                            <p class="standard-text">
-                                <strong>Note 2:</strong> you will need to create an account and put your API key on the robot
-                                to use this feature. With the free tier, you have a limited number of requests per minute and
-                                per day (about 20 a day per model), so it is usable for light use. When a limit is reached,
-                                the robot says so with a pre-recorded message, and tells you again when it is available.
-                            </p>
-                        </div>
-                        <div class="md:col-span-4">
-                            <img loading="lazy" src="assets/capabilities/speakers_and_microphone.jpg" alt="Voice Interaction" class="rounded-lg w-full h-auto object-contain">
-                        </div>
-                    </div>
-                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Talk and move</h4>
-                            <iframe loading="lazy"
-                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=voice_interaction_generic_correction_uct9qd&profile=cld-default"
-                                    width="640"
-                                    height="360"
-                                    title="Respond and move"
-                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
-                                    allow="fullscreen; encrypted-media; gyroscope"
-                                    allowfullscreen
-                            ></iframe>
-                        </div>
-                        <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Control arm</h4>
-                            <iframe loading="lazy"
-                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=voice_interaction_arm_short_bhuerw&profile=cld-default"
-                                    width="640"
-                                    height="360"
-                                    title="Control arm"
-                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
-                                    allow="fullscreen; encrypted-media; gyroscope"
-                                    allowfullscreen
-                            ></iframe>
-                        </div>
-                        <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Camera interaction</h4>
-                            <iframe loading="lazy"
-                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=voice_interaction_camera_collage_z1rfcm&profile=cld-default"
-                                    width="640"
-                                    height="360"
-                                    title="Camera interaction"
-                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
-                                    allow="fullscreen; encrypted-media; gyroscope"
-                                    allowfullscreen
-                            ></iframe>
-                        </div>
-                    </div>
-                </section>
-
-                <hr class="standard-hr">
-                <!-- Obstacle Avoidance -->
-                <section id="obstacle-avoidance" class="standard-section">
-                    <h3 class="section-title">Obstacle Avoidance</h3>
-                    <div class="grid md:grid-cols-12 gap-8 items-center">
-                        <div class="md:col-span-7">
-                            <p class="standard-text">
-                                Mantis is equipped with a lidar that allows it to detect obstacles in its path. In
-                                "normal" mode (when the user controls the robot movements), the lidar can be activated.
-                                When it is active, the robot will stop if an obstacle is detected in the direction
-                                of the movement, and will emit a beep.
-                                <br>Irrespective of any obstacles, rotation is always allowed.
-                            </p>
-                            <p class="standard-text"><strong>Note:</strong> The lidar is partially occluded
-                                by the robot's own components behind it. It has a clear view in front and to the sides;
-                                behind, it ignores the readings that hit the robot's own parts, so it can still stop the
-                                robot before it backs into an obstacle.
-                            </p>
-                        </div>
-                        <div class="md:col-span-5">
-                            <img loading="lazy" src="assets/hardware/lidar.png" alt="Lidar" class="rounded-lg w-full h-auto max-h-[350px] object-contain">
-                        </div>
-                    </div>
-                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-                        <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Obstacle detection</h4>
-                            <iframe loading="lazy"
-                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=Lidar_nn8h7g&profile=cld-default"
-                                    width="640"
-                                    height="360"
-                                    title="Obstacle detection"
-                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
-                                    allow="fullscreen; encrypted-media; gyroscope"
-                                    allowfullscreen
-                            ></iframe>
-                        </div>
-                        <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Obstacle avoidance</h4>
-                            <iframe loading="lazy"
-                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=obstacle_avoidance_y3tfpr&profile=cld-default"
-                                    width="640"
-                                    height="360"
-                                    title="Obstacle avoidance"
-                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
-                                    allow="fullscreen; encrypted-media; gyroscope"
-                                    allowfullscreen
-                            ></iframe>
-                        </div>
-                    </div>
-                </section>
-
-                <hr class="standard-hr">
-                <!-- VR Connection -->
-                <section id="vr-connection" class="standard-section">
-                    <h3 class="section-title">VR Connection</h3>
-                    <div class="grid md:grid-cols-12 gap-8 items-center">
-                        <div class="md:col-span-7">
-                            <p class="standard-text">
-                                Mantis can be controlled using a VR headset. The connection is made through a custom app that
-                                lets you see through the robot's cameras (front and arm) in AR and control it with the VR
-                                controllers: you can drive the robot around and operate the 6 DoF robotic arm (with inverse
-                                kinematics only: the VR controllers have too few buttons for motor-by-motor control). You can also switch the view from
-                                the camera feed to a lidar feed: a sonar-like, top-down 2D map of the surroundings
-                                , where points mark the lidar detections and concentric
-                                rings help gauge distance. The app also supports two-way audio,
-                                so you can hear what the robot hears through its microphone and talk to people near it through
-                                its speakers. Giving <a href="#voice-interaction" class="standard-link">voice commands</a>
-                                through the headset's microphone, and hearing the answer in the headset, comes with the
-                                next version of the app (the phone app already does it). Communication is handled through ROS2 (Robot Operating System 2) over Wi-Fi, the
-                                robot's own hotspot if no Wi-Fi is available, or even over the Internet from any network
-                                (through a <a href="https://tailscale.com/" class="standard-link">Tailscale</a> VPN, with no port forwarding needed). The app is built with Unity and is
-                                available on GitHub (the already built apk, in the
-                                <a href="https://github.com/marco-conciatori-public/yahboom_rdk_x3_robot/releases/latest" class="standard-link">releases</a>).
-                            </p>
-                            <p class="standard-text"><strong>Note 1:</strong>
-                                I have only tested the app with the
-                                <a href="https://www.meta.com/quest/quest-3/" class="standard-link">Meta Quest 3</a>
-                                headset.
-                            </p>
-                            <p class="standard-text"><strong>Note 2:</strong> if you don't have a VR headset, the
-                                <a href="#mobile-app" class="standard-link">Smartphone App</a> below offers the same
-                                capabilities from an ordinary Android phone.
-                            </p>
-                        </div>
-                        <div class="md:col-span-5">
-                            <img loading="lazy" src="assets/hardware/vr_headset.png" alt="VR Headset" class="rounded-lg w-full h-auto max-h-[350px] object-contain">
-                        </div>
-                    </div>
-                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-                        <div class="overflow-hidden p-4">
-                            <h4 class="element-title">VR control</h4>
-                            <iframe loading="lazy"
-                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=Robot_VR_g00ekm&profile=cld-default"
-                                    width="640"
-                                    height="360"
-                                    title="VR Control"
-                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
-                                    allow="fullscreen; encrypted-media; gyroscope"
-                                    allowfullscreen
-                            ></iframe>
-                        </div>
-                    </div>
-                </section>
-
-                <hr class="standard-hr">
-                <!-- Smartphone App -->
-                <section id="mobile-app" class="standard-section">
-                    <h3 class="section-title">Smartphone App</h3>
-                    <div class="max-w-4xl">
-                        <p class="standard-text">
-                            Mantis can also be controlled from an Android smartphone through a dedicated app. It works
-                            like the VR app, but on a phone, so you get the full experience without needing a VR headset.
-                            The screen shows a live feed from the robot's camera, and the on-screen controls (two joysticks
-                            and a set of buttons) let you drive the robot around and operate the 6 DoF robotic arm. You can
-                            switch the view between the camera feed and a lidar feed: a sonar-like, top-down 2D map of the
-                            surroundings, where points mark the lidar detections
-                            and concentric rings help gauge distance.
-                        </p>
-                        <p class="standard-text">
-                            Just like the VR app, it supports two-way audio: you can hear what the robot hears through its
-                            microphone and talk to people near it through its speakers. A separate button sends
-                            <a href="#voice-interaction" class="standard-link">voice commands</a> through the phone's
-                            microphone, and the answer plays on the phone. Communication is handled through
-                            ROS2 over Wi-Fi, the robot's own hotspot if no Wi-Fi is available, or even over the Internet
-                            from any network (through a <a href="https://tailscale.com/" class="standard-link">Tailscale</a> VPN, with no port forwarding needed).
-                        </p>
-                        <p class="standard-text">
-                            A settings menu lets you point the app at the robot (its address and port), check the connection
-                            status at a glance, and pick the ROS2 topics used for the camera, lidar, two-way audio, and the
-                            controller.
-                        </p>
-                        <p class="standard-text"><strong>Note:</strong> the app is built for Android and is available on
-                            GitHub as a ready-to-install apk, in the
-                            <a href="https://github.com/marco-conciatori-public/yahboom_rdk_x3_robot/releases/latest" class="standard-link">releases</a>.
-                        </p>
-                    </div>
-                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Main screen &amp; controls</h4>
-                            <img loading="lazy" src="assets/capabilities/screen_robot_app.png" alt="Mantis smartphone app - main control screen" class="rounded-lg w-full h-auto object-contain">
-                        </div>
-                        <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Settings menu</h4>
-                            <img loading="lazy" src="assets/capabilities/menu_robot_app.png" alt="Mantis smartphone app - settings menu" class="rounded-lg w-full h-auto object-contain">
-                        </div>
-                    </div>
-                </section>
-
-                <hr class="standard-hr">
-                <!-- Touch Panel -->
-                <section id="touch-panel" class="standard-section">
-                    <h3 class="section-title">Touch Panel</h3>
-                    <div class="max-w-4xl">
-                        <p class="standard-text">
-                            A small touch screen on the robot shows what it is doing and lets you change things without a
-                            PC, a controller or a phone. It has four pages:
-                        </p>
-                        <ul class="first-level">
-                            <li><strong>Status:</strong> mode, target, speed, battery, the state of the links between the
-                                computers, and for both computers processor, memory, temperature, disk and network.</li>
-                            <li><strong>Controls:</strong> change target, vision model and speed, and switch the lidar,
-                                headlight, hotspot and app connection on and off.</li>
-                            <li><strong>Threads:</strong> every part of the robot's program (camera, controllers, links...),
-                                green, yellow or red, with the time since it last did something and its last error.</li>
-                            <li><strong>System:</strong> the latest lines of the program's log, restart the program, restart
-                                the robot, or shut it down.</li>
-                        </ul>
-                        <p class="standard-text">
-                            A STOP button, always visible, stops the wheels at once. On purpose, the panel cannot drive the
-                            wheels or the arm.
-                        </p>
-                        <p class="standard-text">
-                            The panel runs on the Jetson, and talks to the RDK X3 through two separate channels: one to the
-                            main program, and one to a tiny supervisor program that keeps working even when the main
-                            program has crashed. So even then the panel shows what went wrong, and can restart it.
-                        </p>
-                    </div>
-                    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-8">
-                        <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Status page</h4>
-                            <img loading="lazy" src="https://res.cloudinary.com/dywsmv4ow/image/upload/f_auto,q_auto,w_1200/v1796762604/IMG_20261207_212703806_HDR_mdogn3_mxf8ka.jpg" alt="Touch panel, Status page: mode, target, speed, vision model, battery, and processor, memory, disk and network of both computers, with a big red STOP button" class="rounded-lg w-full h-auto object-contain">
-                        </div>
-                        <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Controls page</h4>
-                            <img loading="lazy" src="https://res.cloudinary.com/dywsmv4ow/image/upload/f_auto,q_auto,w_1200/v1796762606/IMG_20261207_212700010_HDR_p8cvcs_uchvlv.jpg" alt="Touch panel, Controls page: target, vision model and speed selectors, toggles for mode, headlight, lidar, hotspot and app connection, and the STOP button" class="rounded-lg w-full h-auto object-contain">
-                        </div>
-                        <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Connected to the robot</h4>
-                            <img loading="lazy" src="https://res.cloudinary.com/dywsmv4ow/image/upload/f_auto,q_auto,w_1200/v1796762605/IMG_20261207_212653627_HDR_yp7xgs_ztxg4i.jpg" alt="The robot on its test stand, with the touch screen lying next to it, connected by cables" class="rounded-lg w-full h-auto object-contain">
-                        </div>
-                    </div>
-                </section>
-
-                <hr class="standard-hr">
-                <!-- Headlight -->
-                <section id="headlight" class="standard-section">
-                    <h3 class="section-title">Headlight</h3>
-                    <div class="grid md:grid-cols-12 gap-8 items-center">
-                        <div class="md:col-span-7">
-                            <p class="standard-text">
-                                An LED strip next to the front camera lights up the scene, so the object detection keeps
-                                working in dim rooms. It can be switched on and off with the controller, the apps and the
-                                touch panel, and in autonomous mode it turns on by itself when the camera image is dark.
-                                You can see it at work in the video of the
-                                <a href="#autonomous-agent-vision" class="standard-link">Autonomous Agent (Vision)</a>.
-                            </p>
-                        </div>
-                        <div class="md:col-span-5">
-                            <img loading="lazy" src="https://res.cloudinary.com/dywsmv4ow/video/upload/so_16,w_800,f_auto,q_auto/v1796762243/VID_20261202_214643004_qg32s4_dsmkri.jpg" alt="The robot in a dim room, its headlight lighting up the floor in front of it" class="rounded-lg w-full h-auto max-h-[450px] object-contain">
-                        </div>
-                    </div>
-                </section>
-
-                <hr class="standard-hr">
-                <!-- Body Buttons & Shutdown -->
-                <section id="body-buttons" class="standard-section">
-                    <h3 class="section-title">Body Buttons &amp; Safe Shutdown</h3>
-                    <div class="grid md:grid-cols-12 gap-8 items-center">
-                    <div class="md:col-span-7">
-                        <p class="standard-text">
-                            Two push buttons on the robot's body give access to the most important functions without any
-                            controller or connection:
-                        </p>
-                        <ul class="first-level">
-                            <li><strong>Blue:</strong> a short press switches between Wi-Fi and the robot's own hotspot; a
-                                long press switches the connection for the apps on or off.</li>
-                            <li><strong>Red:</strong> a short press changes mode (for example to autonomous mode); a long
-                                press switches the RDK X3's desktop on or off (it normally runs without one).</li>
-                        </ul>
-                        <p class="standard-text">
-                            The LED turns orange while a button is pressed; when a press is long enough to count as a long
-                            press, it turns green and the robot beeps.
-                        </p>
-                        <p class="standard-text">
-                            Holding <strong>both</strong> buttons for 5 seconds shuts the whole robot down safely, both
-                            computers: the arm folds, the robot beeps, and both systems shut down before you switch the
-                            batteries off. Cutting the power while a computer is running can damage its memory card, so
-                            this matters more than it seems. It works even if the robot's main program has crashed.
-                        </p>
-                    </div>
-                    <div class="md:col-span-5">
-                        <img loading="lazy" src="assets/hardware/gpio_pins_components.jpg" alt="The two push buttons and the two-colour LED before mounting, each button with a label listing its short and long press" class="rounded-lg w-full h-auto object-contain">
-                        <p class="standard-text mt-4">
-                            The buttons and the LED before mounting, with their functions on labels. How they are wired
-                            is in the <a href="setup.html#wiring" class="standard-link">setup guide</a>.
-                        </p>
-                    </div>
-                    </div>
-                </section>
-
+                </a>
             </div>
-        </main>
+        </section>
+
+        <hr class="standard-hr">
+        <section id="autonomy" class="standard-section">
+            <h3 class="section-title">AI &amp; Autonomy</h3>
+            <p class="standard-text max-w-5xl mb-6">
+                Vision, voice and the autonomous modes, all on the <a href="autonomy.html" class="standard-link">AI &amp;
+                Autonomy</a> page.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <a href="autonomy.html#computer-vision" class="capability-card">
+                    <img loading="lazy" src="assets/capabilities/yolo_capabilities.png" alt="">
+                    <div class="capability-card-body">
+                        <h4 class="capability-card-title">Computer Vision</h4>
+                        <p class="capability-card-text">YOLO on the RDK X3's own neural accelerator: about 80 kinds of
+                            object, in 0.2 seconds an image.</p>
+                    </div>
+                </a>
+                <a href="autonomy.html#autonomous-agent-vision" class="capability-card">
+                    <img loading="lazy" class="capability-card-photo" src="https://res.cloudinary.com/dywsmv4ow/video/upload/so_12,c_fill,w_800,h_500/f_auto,q_auto/vision_agent_lidar_y7uaq2.jpg" alt="">
+                    <div class="capability-card-body">
+                        <h4 class="capability-card-title">Autonomous Agent (Vision)</h4>
+                        <p class="capability-card-text">Searches for a chosen target and drives to it, steering at every
+                            image, and stops in front of it.</p>
+                    </div>
+                </a>
+                <a href="autonomy.html#headlight" class="capability-card">
+                    <img loading="lazy" class="capability-card-photo" src="https://res.cloudinary.com/dywsmv4ow/video/upload/so_16,c_fill,w_800,h_500/f_auto,q_auto/v1796762243/VID_20261202_214643004_qg32s4_dsmkri.jpg" alt="">
+                    <div class="capability-card-body">
+                        <h4 class="capability-card-title">Headlight</h4>
+                        <p class="capability-card-text">An LED strip by the front camera, which turns on by itself when the
+                            image gets dark.</p>
+                    </div>
+                </a>
+                <a href="autonomy.html#voice-interaction" class="capability-card">
+                    <img loading="lazy" class="capability-card-photo" src="assets/capabilities/speakers_and_microphone.jpg" alt="">
+                    <div class="capability-card-body">
+                        <h4 class="capability-card-title">Voice Interaction</h4>
+                        <p class="capability-card-text">Hold a button and talk: it answers out loud, moves the robot and
+                            the arm, and looks through the arm camera when it needs to.</p>
+                    </div>
+                </a>
+                <a href="autonomy.html#autonomous-agent-sound" class="capability-card">
+                    <img loading="lazy" src="assets/hardware/microphone.png" alt="">
+                    <span class="capability-badge">Paused</span>
+                    <div class="capability-card-body">
+                        <h4 class="capability-card-title">Autonomous Agent (Sound)</h4>
+                        <p class="capability-card-text">Drives toward the loudest sound. Switched off until it can tell
+                            voices from its own motors.</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <hr class="standard-hr">
+        <section id="interfaces" class="standard-section">
+            <h3 class="section-title">Interfaces</h3>
+            <p class="standard-text max-w-5xl mb-6">
+                Apps, touch screen and buttons, all on the <a href="interfaces.html" class="standard-link">Interfaces</a>
+                page. The controller has a page of its own, <a href="controls.html" class="standard-link">Controls</a>.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <a href="interfaces.html#vr-connection" class="capability-card">
+                    <img loading="lazy" src="assets/hardware/vr_headset.png" alt="">
+                    <div class="capability-card-body">
+                        <h4 class="capability-card-title">VR Connection</h4>
+                        <p class="capability-card-text">See through the robot's cameras in a VR headset and drive it and
+                            its arm with the VR controllers, from anywhere.</p>
+                    </div>
+                </a>
+                <a href="interfaces.html#mobile-app" class="capability-card">
+                    <img loading="lazy" src="assets/capabilities/screen_robot_app.png" alt="">
+                    <div class="capability-card-body">
+                        <h4 class="capability-card-title">Smartphone App</h4>
+                        <p class="capability-card-text">The same from an Android phone: camera or lidar view, on-screen
+                            joysticks, two-way audio and voice commands.</p>
+                    </div>
+                </a>
+                <a href="interfaces.html#touch-panel" class="capability-card">
+                    <img loading="lazy" class="capability-card-photo" src="https://res.cloudinary.com/dywsmv4ow/image/upload/c_fill,w_800,h_500/f_auto,q_auto/v1796762604/IMG_20261207_212703806_HDR_mdogn3_mxf8ka.jpg" alt="">
+                    <div class="capability-card-body">
+                        <h4 class="capability-card-title">Touch Panel</h4>
+                        <p class="capability-card-text">A 5 inch screen on the robot: the state of both computers,
+                            toggles, logs, and a STOP button.</p>
+                    </div>
+                </a>
+                <a href="interfaces.html#body-buttons" class="capability-card">
+                    <img loading="lazy" src="assets/hardware/gpio_pins_components.jpg" alt="">
+                    <div class="capability-card-body">
+                        <h4 class="capability-card-title">Body Buttons &amp; Shutdown</h4>
+                        <p class="capability-card-text">Two buttons for the network, the mode and the apps, and a safe
+                            shutdown of both computers.</p>
+                    </div>
+                </a>
+            </div>
+        </section>
     </div>
 </div>
-
-

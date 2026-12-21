@@ -32,7 +32,8 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" type="image/png" href="assets/all/robot_icon_1_small.png">
 </head>
-<body class="antialiased">
+{% comment %} nav_parent (front matter): the navbar entry a sub-page lights up, e.g. capabilities.html for movement.html. {% endcomment %}
+<body class="antialiased"{% if page.nav_parent %} data-nav-parent="{{ page.nav_parent }}"{% endif %}>
 
 {% include navbar.html %}
 

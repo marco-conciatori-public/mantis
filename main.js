@@ -19,7 +19,9 @@ document.addEventListener('DOMContentLoaded', function() {
     // Function to highlight the current page in the navigation bar
     function highlightActiveNavLink() {
         const navLinks = document.querySelectorAll('.nav-link');
-        const currentPath = window.location.pathname.split('/').pop(); // Gets 'index.html', 'capabilities.html', etc.
+        // Gets 'index.html', 'capabilities.html', etc. A sub-page lights up its parent's entry instead
+        // (nav_parent in its front matter, e.g. movement.html lights up Capabilities).
+        const currentPath = document.body.dataset.navParent || window.location.pathname.split('/').pop();
 
         navLinks.forEach(link => {
             const linkPath = link.getAttribute('href').split('/').pop();
@@ -164,6 +166,9 @@ document.addEventListener('DOMContentLoaded', function() {
         document.querySelectorAll('main img, section img').forEach(img => {
             if (img.closest('#image-modal')) {
                 return; // never wire the modal's own image
+            }
+            if (img.closest('a')) {
+                return; // an image inside a link (the capability cards) follows the link
             }
             img.classList.add('cursor-pointer');
             // Skip images that already open the modal via inline onclick.

@@ -1,0 +1,7 @@
+{% comment %} Tab strip on top of the capability pages: the overview and one page per group (_data/capability_pages.yml). {% endcomment %}
+<nav class="capability-tabs" aria-label="Capability pages">
+    {%- for tab in site.data.capability_pages %}
+    {%- assign active = false %}{% if page.name == tab.file %}{% assign active = true %}{% endif %}
+    <a href="{{ tab.file }}" class="capability-tab{% if active %} capability-tab-active{% endif %}"{% if active %} aria-current="page"{% endif %}><span class="capability-tab-num">{{ forloop.index0 | prepend: '0' }}</span>{{ tab.label | escape }}</a>
+    {%- endfor %}
+</nav>

@@ -1,0 +1,219 @@
+---
+layout: default
+title: "Mantis - Movement"
+nav_parent: capabilities.html
+---
+
+<div class="container mx-auto px-4 py-8">
+    {% include capability_tabs.html %}
+    <div class="lg:grid lg:grid-cols-12 lg:gap-8">
+
+        <!-- Side Navigation (Sticky on large screens) -->
+        <aside class="hidden lg:block lg:col-span-2 lg:sticky lg:top-24 self-start">
+            <nav class="side-panel">
+                <h4 class="element-title">Movement</h4>
+                <ul class="space-y-2" id="side-nav-links">
+                    <li><a href="#omnidirectional-movement" class="side-nav-link">Omnidirectional Movement</a></li>
+                    <li><a href="#robotic-arm" class="side-nav-link">Robotic Arm</a></li>
+                    <li><a href="#obstacle-avoidance" class="side-nav-link">Obstacle Avoidance</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="lg:col-span-10">
+            <div class="content-panel">
+                <h1 class="page-title">Movement</h1>
+                <p class="page-intro max-w-5xl">
+                    How Mantis gets around and reaches for things: four mecanum wheels that move it in any direction,
+                    a 6 DoF arm, and a lidar that stops it before it bumps into what is in its way.
+                </p>
+
+                <!-- Movement Section -->
+                <section id="omnidirectional-movement" class="standard-section">
+                    <h3 class="section-title">Omnidirectional Movement</h3>
+                    <div class="grid md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-7">
+                            <p class="standard-text">
+                                Mantis has four mecanum wheels, which grant it the ability to move forward, backward, sideways,
+                                and rotate on the spot. This omnidirectional movement allows it to navigate tight spaces and
+                                complex environments with ease. Mecanum wheels work best on surfaces that are not too smooth,
+                                nor too uneven.
+                            </p>
+                            <p class="standard-text">
+                                For precise control, the speed can be adjusted in real time between 10% and 100% of the maximum
+                                velocity using the controller.
+                                This affects all form of movement, including autonomous navigation and arm speed.
+                            </p>
+                        </div>
+                        <div class="md:col-span-5">
+                            <img loading="lazy" src="assets/capabilities/mecanum_wheels.png" alt="Mantis Omnidirectional Wheels" class="rounded-lg w-full h-auto object-contain">
+                        </div>
+                    </div>
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                        <div class="overflow-hidden p-4">
+                            <h4 class="element-title">Mecanum wheels</h4>
+                            <iframe loading="lazy"
+                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=movement_short_o9zp8a&profile=cld-default"
+                                    width="640"
+                                    height="360"
+                                    title="Mecanum wheels"
+                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
+                                    allow="fullscreen; encrypted-media; gyroscope"
+                                    allowfullscreen
+                            ></iframe>
+                        </div>
+                        <div class="overflow-hidden p-4">
+                            <h4 class="element-title">Change max speed</h4>
+                            <iframe loading="lazy"
+                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=change_max_speed_fghv2h&profile=cld-default"
+                                    width="640"
+                                    height="360"
+                                    title="Change max speed"
+                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
+                                    allow="fullscreen; encrypted-media; gyroscope"
+                                    allowfullscreen
+                            ></iframe>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="standard-hr">
+                <!-- Arm Movement Section -->
+                <section id="robotic-arm" class="standard-section">
+                    <h3 class="section-title">Robotic Arm</h3>
+                    <div class="grid md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-8">
+                            <p class="standard-text">
+                                The robotic arm has 6 motors, giving it 6 Degrees of Freedom (DoF), which allows it to reach a
+                                wide range of positions and orientations. The 1st motor controls the base rotation, motors 2, 3
+                                and 4 can bend the arm at different points, the 5th motor controls the gripper rotation, and the
+                                6th motor opens and closes the gripper.
+                                <br>
+                                The arm has three different control modes.</p>
+                            <ul class="first-level">
+                                <li><strong>Direct motor control:</strong> control each motor individually using the
+                                    controller. It is not very intuitive, since you need 2 buttons or 1 rocker for each
+                                    motor (forward and backward movements), for a total of 12 buttons.</li>
+                                <li><strong>Inverse kinematics:</strong> in this mode, you control the position of the
+                                    gripper (up-down, left-right, forward-backward), and an algorithm calculates the motor
+                                    movements necessary to reach that position. It is more intuitive to use, and requires
+                                    fewer buttons (10 instead of 12). That is because the 4 controls for motors 1 to 4 are
+                                    substituted with controls for the 3 axes of a 3D position in space. The first version
+                                    used a generic solver (the
+                                    <a href="https://ikpy.readthedocs.io/en/latest/ikpy.html" class="standard-link">IKPy library</a>),
+                                    which was noticeably slow on the robot's computer. Now the robot uses exact formulas
+                                    written for this specific arm, which take no noticeable time, and the joystick sets the
+                                    speed of the gripper, which all the motors follow together (resolved-rate control).</li>
+                                <li><strong>Memorized positions:</strong> the arm can move between memorized positions.
+                                    There are 3 buttons on the controller that can be used to memorize and recall
+                                    positions (they start with predefined, useful positions: folded, forward and vertical,
+                                    which can be overwritten). A long press memorizes the current position, while a click
+                                    makes the arm reach the memorized position.</li>
+                            </ul>
+                            <p class="standard-text">
+                                Finally, it is possible to unlock the arm motors with the
+                                controller, so that it can be moved manually (for example to memorize a position).
+                                The arm is automatically extended forward when you start using it, and folded back when
+                                you stop using it. This is done to save space and avoid collisions with the environment.
+                            </p>
+                        </div>
+                        <div class="md:col-span-4">
+                            <img loading="lazy" src="assets/hardware/robotic_arm.png" alt="Mantis Robotic Arm" class="rounded-lg w-full h-auto object-contain">
+                        </div>
+                    </div>
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="overflow-hidden p-4">
+                            <h4 class="element-title">Forward kinematics</h4>
+                            <iframe loading="lazy"
+                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=robotic_arm_mqmijm&profile=cld-default"
+                                    width="640"
+                                    height="360"
+                                    title="Forward kinematics"
+                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
+                                    allow="fullscreen; encrypted-media; gyroscope"
+                                    allowfullscreen
+                            ></iframe>
+                        </div>
+                        <div class="overflow-hidden p-4">
+                            <h4 class="element-title">Inverse kinematics</h4>
+                            <iframe loading="lazy"
+                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=inverse_kinematics_ktnd1s&profile=cld-default"
+                                    width="640"
+                                    height="360"
+                                    title="Inverse kinematics"
+                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
+                                    allow="fullscreen; encrypted-media; gyroscope"
+                                    allowfullscreen
+                            ></iframe>
+                        </div>
+                        <div class="overflow-hidden p-4">
+                            <h4 class="element-title">Memorized positions</h4>
+                            <iframe loading="lazy"
+                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=arm_memorized_positions_few1rc&profile=cld-default"
+                                    width="640"
+                                    height="360"
+                                    title="Memorized positions"
+                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
+                                    allow="fullscreen; encrypted-media; gyroscope"
+                                    allowfullscreen
+                            ></iframe>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="standard-hr">
+                <!-- Obstacle Avoidance -->
+                <section id="obstacle-avoidance" class="standard-section">
+                    <h3 class="section-title">Obstacle Avoidance</h3>
+                    <div class="grid md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-7">
+                            <p class="standard-text">
+                                Mantis is equipped with a lidar that allows it to detect obstacles in its path. In
+                                "normal" mode (when the user controls the robot movements), the lidar can be activated.
+                                When it is active, the robot will stop if an obstacle is detected in the direction
+                                of the movement, and will emit a beep.
+                                <br>Irrespective of any obstacles, rotation is always allowed.
+                            </p>
+                            <p class="standard-text"><strong>Note:</strong> The lidar is partially occluded
+                                by the robot's own components behind it. It has a clear view in front and to the sides;
+                                behind, it ignores the readings that hit the robot's own parts, so it can still stop the
+                                robot before it backs into an obstacle.
+                            </p>
+                        </div>
+                        <div class="md:col-span-5">
+                            <img loading="lazy" src="assets/hardware/lidar.png" alt="Lidar" class="rounded-lg w-full h-auto max-h-[350px] object-contain">
+                        </div>
+                    </div>
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                        <div class="overflow-hidden p-4">
+                            <h4 class="element-title">Obstacle detection</h4>
+                            <iframe loading="lazy"
+                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=Lidar_nn8h7g&profile=cld-default"
+                                    width="640"
+                                    height="360"
+                                    title="Obstacle detection"
+                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
+                                    allow="fullscreen; encrypted-media; gyroscope"
+                                    allowfullscreen
+                            ></iframe>
+                        </div>
+                        <div class="overflow-hidden p-4">
+                            <h4 class="element-title">Obstacle avoidance</h4>
+                            <iframe loading="lazy"
+                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=obstacle_avoidance_y3tfpr&profile=cld-default"
+                                    width="640"
+                                    height="360"
+                                    title="Obstacle avoidance"
+                                    style="height: auto; width: 100%; aspect-ratio: 640 / 360;"
+                                    allow="fullscreen; encrypted-media; gyroscope"
+                                    allowfullscreen
+                            ></iframe>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+</div>
