@@ -13,6 +13,7 @@ nav_parent: capabilities.html
             <nav class="side-panel">
                 <h4 class="element-title">Interfaces</h4>
                 <ul class="space-y-2" id="side-nav-links">
+                    <li><a href="#controller" class="side-nav-link">PS2 Controller</a></li>
                     <li><a href="#remote-apps" class="side-nav-link">Phone &amp; VR Apps</a></li>
                     <li><a href="#touch-panel" class="side-nav-link">Touch Panel</a></li>
                     <li><a href="#body-buttons" class="side-nav-link">Body Buttons &amp; Shutdown</a></li>
@@ -25,10 +26,55 @@ nav_parent: capabilities.html
             <div class="content-panel">
                 <h1 class="page-title">Interfaces</h1>
                 <p class="page-intro max-w-5xl">
-                    The ways to reach Mantis besides the <a href="controls.html" class="standard-link">controller</a>:
-                    apps for the VR headset and the phone, a touch screen on the robot, and two buttons on its body.
+                    The ways to drive Mantis and talk to it: a wireless gamepad, apps for the phone and the VR headset,
+                    a touch screen on the robot, and two buttons on its body.
                 </p>
 
+                <!-- PS2 Controller -->
+                <section id="controller" class="standard-section">
+                    <h3 class="section-title">PS2 Controller</h3>
+                    <div class="grid md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-7">
+                            <p class="standard-text">
+                                A wireless PS2-style gamepad, with its receiver plugged into the RDK X3, is the most complete
+                                way to drive Mantis: every function of the robot is on it. The VR controllers are mapped onto
+                                the same layout, minus what they have no buttons for.
+                            </p>
+                            <p class="standard-text">
+                                The robot has far more functions than the gamepad has buttons, so what most buttons do depends
+                                on the mode. A short press of SELECT moves to the next sub-mode, a long press to the next
+                                mode:
+                            </p>
+                            <ul class="first-level">
+                                <li><strong>User controlled, wheels:</strong> the left stick (or the d-pad) moves the robot in
+                                    any direction, the right stick turns it on the spot. Buttons switch the headlight, the
+                                    obstacle stop, the hotspot and the connection for the apps.</li>
+                                <li><strong>User controlled, arm:</strong> the sticks drive the arm motor by motor (forward
+                                    kinematics) or move the gripper in space (inverse kinematics). L1 and R1 close and open
+                                    the gripper, three buttons recall a position (a long press stores it), and START unlocks
+                                    the motors to move the arm by hand.</li>
+                                <li><strong>Autonomous, vision:</strong> the d-pad changes the target and the vision
+                                    model.</li>
+                            </ul>
+                            <p class="standard-text">
+                                A few buttons do the same in every mode: A is push-to-talk for the
+                                <a href="autonomy.html#voice-interaction" class="standard-link">voice interaction</a>, L2 and
+                                R2 lower and raise the top speed, and Y changes the light effect of the board stack's fan.
+                                Every button of every mode is on the <a href="controls.html" class="standard-link">Controls</a>
+                                page.
+                            </p>
+                        </div>
+                        <div class="md:col-span-5">
+                            <img loading="lazy" src="assets/hardware/ps2_controller.jpg" alt="The wireless PS2-style gamepad" class="rounded-lg w-full h-auto max-h-[350px] object-contain">
+                        </div>
+                    </div>
+                    <div class="mt-8 max-w-3xl mx-auto">
+                        <h4 class="element-title">Buttons active in every mode</h4>
+                        <img loading="lazy" src="maps/rendered/ps2_controller_map_general_en.png" alt="PS2 controller, buttons active in every mode: L2/R2 speed, SELECT short press for the next sub-mode and long press for the next mode, A push-to-talk" class="w-full h-auto object-contain">
+                    </div>
+                </section>
+
+                <hr class="standard-hr">
                 <!-- Phone & VR Apps -->
                 <section id="remote-apps" class="standard-section">
                     <h3 class="section-title">Phone &amp; VR Apps</h3>
