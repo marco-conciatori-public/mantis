@@ -13,8 +13,7 @@ nav_parent: capabilities.html
             <nav class="side-panel">
                 <h4 class="element-title">Interfaces</h4>
                 <ul class="space-y-2" id="side-nav-links">
-                    <li><a href="#vr-connection" class="side-nav-link">VR Connection</a></li>
-                    <li><a href="#mobile-app" class="side-nav-link">Smartphone App</a></li>
+                    <li><a href="#remote-apps" class="side-nav-link">Phone &amp; VR Apps</a></li>
                     <li><a href="#touch-panel" class="side-nav-link">Touch Panel</a></li>
                     <li><a href="#body-buttons" class="side-nav-link">Body Buttons &amp; Shutdown</a></li>
                 </ul>
@@ -30,43 +29,46 @@ nav_parent: capabilities.html
                     apps for the VR headset and the phone, a touch screen on the robot, and two buttons on its body.
                 </p>
 
-                <!-- VR Connection -->
-                <section id="vr-connection" class="standard-section">
-                    <h3 class="section-title">VR Connection</h3>
+                <!-- Phone & VR Apps -->
+                <section id="remote-apps" class="standard-section">
+                    <h3 class="section-title">Phone &amp; VR Apps</h3>
                     <div class="grid md:grid-cols-12 gap-8 items-center">
                         <div class="md:col-span-7">
                             <p class="standard-text">
-                                Mantis can be controlled using a VR headset. The connection is made through a custom app that
-                                lets you see through the robot's cameras (front and arm) in AR and control it with the VR
-                                controllers: you can drive the robot around and operate the 6 DoF robotic arm (with inverse
-                                kinematics only: the VR controllers have too few buttons for motor-by-motor control). You can also switch the view from
-                                the camera feed to a lidar feed: a sonar-like, top-down 2D map of the surroundings
-                                , where points mark the lidar detections and concentric
-                                rings help gauge distance. The app also supports two-way audio,
-                                so you can hear what the robot hears through its microphone and talk to people near it through
-                                its speakers. Giving <a href="autonomy.html#voice-interaction" class="standard-link">voice commands</a>
-                                through the headset's microphone, and hearing the answer in the headset, comes with the
-                                next version of the app (the phone app already does it). Communication is handled through ROS2 (Robot Operating System 2) over Wi-Fi, the
-                                robot's own hotspot if no Wi-Fi is available, or even over the Internet from any network
-                                (through a <a href="https://tailscale.com/" class="standard-link">Tailscale</a> VPN, with no port forwarding needed). The app is built with Unity and is
-                                available on GitHub (the already built apk, in the
-                                <a href="https://github.com/marco-conciatori-public/yahboom_rdk_x3_robot/releases/latest" class="standard-link">releases</a>).
+                                Two custom apps, one for an Android phone and one for a VR headset, show what the robot sees
+                                and drive it from a distance: the wheels and the 6 DoF robotic arm. Both can switch the view
+                                from the camera feed to a lidar feed: a sonar-like, top-down 2D map of the surroundings, where
+                                points mark the lidar detections and concentric rings help gauge distance. Both carry two-way
+                                audio, so you hear what the robot hears through its microphone and talk to people near it
+                                through its speakers.
                             </p>
-                            <p class="standard-text"><strong>Note 1:</strong>
-                                I have only tested the app with the
-                                <a href="https://www.meta.com/quest/quest-3/" class="standard-link">Meta Quest 3</a>
-                                headset.
-                            </p>
-                            <p class="standard-text"><strong>Note 2:</strong> if you don't have a VR headset, the
-                                <a href="#mobile-app" class="standard-link">Smartphone App</a> below offers the same
-                                capabilities from an ordinary Android phone.
+                            <ul class="first-level">
+                                <li><strong>Phone:</strong> a live camera feed under on-screen controls (two joysticks and a
+                                    set of buttons). A separate button sends
+                                    <a href="autonomy.html#voice-interaction" class="standard-link">voice commands</a>
+                                    through the phone's microphone, and the answer plays on the phone. A settings menu points
+                                    the app at the robot (its address and port), shows the connection status at a glance, and
+                                    picks the ROS2 topics used for the camera, lidar, two-way audio and controller.</li>
+                                <li><strong>VR headset:</strong> you see through the robot's cameras (front and arm) in AR,
+                                    and drive with the VR controllers. The arm moves by inverse kinematics only, since the VR
+                                    controllers have too few buttons for motor-by-motor control. Voice commands through the
+                                    headset's microphone come with the next version of the app. Built with Unity, and tested
+                                    only with the <a href="https://www.meta.com/quest/quest-3/" class="standard-link">Meta
+                                    Quest 3</a>.</li>
+                            </ul>
+                            <p class="standard-text">
+                                Both talk to the robot through ROS2 (Robot Operating System 2) over Wi-Fi, over the robot's own
+                                hotspot if no Wi-Fi is available, or over the Internet from any network (through a
+                                <a href="https://tailscale.com/" class="standard-link">Tailscale</a> VPN, with no port
+                                forwarding needed). Both are on GitHub as ready-to-install apks, in the
+                                <a href="https://github.com/marco-conciatori-public/yahboom_rdk_x3_robot/releases/latest" class="standard-link">releases</a>.
                             </p>
                         </div>
                         <div class="md:col-span-5">
                             <img loading="lazy" src="assets/hardware/vr_headset.png" alt="VR Headset" class="rounded-lg w-full h-auto max-h-[350px] object-contain">
                         </div>
                     </div>
-                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                         <div class="overflow-hidden p-4">
                             <h4 class="element-title">VR control</h4>
                             <iframe loading="lazy"
@@ -79,48 +81,12 @@ nav_parent: capabilities.html
                                     allowfullscreen
                             ></iframe>
                         </div>
-                    </div>
-                </section>
-
-                <hr class="standard-hr">
-                <!-- Smartphone App -->
-                <section id="mobile-app" class="standard-section">
-                    <h3 class="section-title">Smartphone App</h3>
-                    <div class="max-w-4xl">
-                        <p class="standard-text">
-                            Mantis can also be controlled from an Android smartphone through a dedicated app. It works
-                            like the VR app, but on a phone, so you get the full experience without needing a VR headset.
-                            The screen shows a live feed from the robot's camera, and the on-screen controls (two joysticks
-                            and a set of buttons) let you drive the robot around and operate the 6 DoF robotic arm. You can
-                            switch the view between the camera feed and a lidar feed: a sonar-like, top-down 2D map of the
-                            surroundings, where points mark the lidar detections
-                            and concentric rings help gauge distance.
-                        </p>
-                        <p class="standard-text">
-                            Just like the VR app, it supports two-way audio: you can hear what the robot hears through its
-                            microphone and talk to people near it through its speakers. A separate button sends
-                            <a href="autonomy.html#voice-interaction" class="standard-link">voice commands</a> through the phone's
-                            microphone, and the answer plays on the phone. Communication is handled through
-                            ROS2 over Wi-Fi, the robot's own hotspot if no Wi-Fi is available, or even over the Internet
-                            from any network (through a <a href="https://tailscale.com/" class="standard-link">Tailscale</a> VPN, with no port forwarding needed).
-                        </p>
-                        <p class="standard-text">
-                            A settings menu lets you point the app at the robot (its address and port), check the connection
-                            status at a glance, and pick the ROS2 topics used for the camera, lidar, two-way audio, and the
-                            controller.
-                        </p>
-                        <p class="standard-text"><strong>Note:</strong> the app is built for Android and is available on
-                            GitHub as a ready-to-install apk, in the
-                            <a href="https://github.com/marco-conciatori-public/yahboom_rdk_x3_robot/releases/latest" class="standard-link">releases</a>.
-                        </p>
-                    </div>
-                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Main screen &amp; controls</h4>
+                            <h4 class="element-title">Phone: main screen &amp; controls</h4>
                             <img loading="lazy" src="assets/capabilities/screen_robot_app.png" alt="Mantis smartphone app - main control screen" class="rounded-lg w-full h-auto object-contain">
                         </div>
                         <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Settings menu</h4>
+                            <h4 class="element-title">Phone: settings menu</h4>
                             <img loading="lazy" src="assets/capabilities/menu_robot_app.png" alt="Mantis smartphone app - settings menu" class="rounded-lg w-full h-auto object-contain">
                         </div>
                     </div>
@@ -178,18 +144,10 @@ nav_parent: capabilities.html
                     <div class="grid md:grid-cols-12 gap-8 items-center">
                     <div class="md:col-span-7">
                         <p class="standard-text">
-                            Two push buttons on the robot's body give access to the most important functions without any
-                            controller or connection:
-                        </p>
-                        <ul class="first-level">
-                            <li><strong>Blue:</strong> a short press switches between Wi-Fi and the robot's own hotspot; a
-                                long press switches the connection for the apps on or off.</li>
-                            <li><strong>Red:</strong> a short press changes mode (for example to autonomous mode); a long
-                                press switches the RDK X3's desktop on or off (it normally runs without one).</li>
-                        </ul>
-                        <p class="standard-text">
-                            The LED turns orange while a button is pressed; when a press is long enough to count as a long
-                            press, it turns green and the robot beeps.
+                            Two push buttons on the robot's body reach the most important functions without any controller
+                            or connection: switching between Wi-Fi and the robot's own hotspot, the connection for the
+                            apps, the mode, and the RDK X3's desktop. Which press does what is on the
+                            <a href="controls.html#body-buttons" class="standard-link">Controls</a> page.
                         </p>
                         <p class="standard-text">
                             Holding <strong>both</strong> buttons for 5 seconds shuts the whole robot down safely, both
