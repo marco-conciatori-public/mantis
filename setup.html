@@ -240,7 +240,12 @@ title: "Mantis - Setup"
                     <p class="standard-text">
                         The buttons need no resistor: the board already keeps those pins high, and a pressed button
                         pulls them to ground. Holding <strong>both</strong> buttons for 5 seconds shuts the whole robot
-                        down. The headlight (a COB LED strip) takes its 5 V from the expansion board; the MOSFET module
+                        down. They can be switched off without unwiring them, actions and shutdown together:
+                        <code class="code-inline">enabled: false</code> in
+                        <code class="code-inline">sunriseRobot/app_SunriseRobot/configs/robot_buttons.yaml</code>, then
+                        restart <code class="code-inline">robot_control</code> and
+                        <code class="code-inline">robot_supervisor</code>. Mine are disconnected for now, since they
+                        sometimes register presses no one made. The headlight (a COB LED strip) takes its 5 V from the expansion board; the MOSFET module
                         only switches it.
                     </p>
                     <figure class="mt-6">
@@ -595,8 +600,9 @@ sha256sum yolo11*</code></pre></div>
 
                     <h4 class="section-subtitle">5. Hotspot</h4>
                     <p class="standard-text">
-                        When there is no known Wi-Fi around, the robot can create its own network (a short press on
-                        the blue button switches between the two). Nothing to install: the robot asks NetworkManager
+                        When there is no known Wi-Fi around, the robot can create its own network (the hotspot toggle
+                        on the touch panel, L1 on the PS2 controller in wheels mode, or a short press on the blue body
+                        button switches between the two). Nothing to install: the robot asks NetworkManager
                         to create it when needed. The settings are in
                         <code class="code-inline">sunriseRobot/app_SunriseRobot/configs/robot_head.yaml</code>:
                         <code class="code-inline">hotspot_ssid</code> (default <code class="code-inline">RDK-X3-Robot</code>),
@@ -640,8 +646,9 @@ reboot</code></pre></div>
 journalctl -u robot_control -f                               <span class="c"># live output, Ctrl+C to leave</span></code></pre></div>
                     <p class="standard-text">
                         Until the Jetson is set up, the log complains that it cannot reach it: that's expected, the
-                        rest works without it. When you need the desktop (for example for VNC), hold the red button
-                        until the robot beeps, or run <code class="code-inline">systemctl isolate graphical.target</code>.
+                        rest works without it. When you need the desktop (for example for VNC), run
+                        <code class="code-inline">systemctl isolate graphical.target</code>, or hold the red body button
+                        until the robot beeps.
                     </p>
 
                     <h4 class="section-subtitle">8. Optional: slim the system</h4>
@@ -1002,9 +1009,9 @@ done</code></pre></div>
                         <li>The phone or headset must reach the robot: same Wi-Fi network, or the robot's hotspot
                             (network <code class="code-inline">RDK-X3-Robot</code>, robot address
                             <code class="code-inline">192.168.8.88</code>), or Tailscale from anywhere (below).</li>
-                        <li>Switch on the robot's ROS2 connection for the apps, which is off at start: a long press of
-                            the blue button (until it beeps), or R1 on the PS2 controller in wheels mode, or its
-                            toggle on the touch panel. It takes a few seconds.</li>
+                        <li>Switch on the robot's ROS2 connection for the apps, which is off at start: its toggle on the
+                            touch panel, R1 on the PS2 controller in wheels mode, or a long press of the blue body button
+                            (until it beeps). It takes a few seconds.</li>
                         <li>In the app's settings, set the robot's address (its Wi-Fi, hotspot or Tailscale address)
                             and port <code class="code-inline">10000</code>. The status in the menu turns to connected and
                             the camera image appears.</li>
@@ -1025,11 +1032,11 @@ done</code></pre></div>
                     <ul class="first-level">
                         <li><strong>Switching on:</strong> switch on both batteries; everything starts on its own in
                             about a minute (the touch panel a little later).</li>
-                        <li><strong>Switching off:</strong> hold both buttons on the robot's body together for 5
-                            seconds (or "Shut down" on the touch panel). The arm folds, the robot beeps, and both
-                            computers shut down. The fans and board lights stay on, so the best sign that it is done is
-                            the touch screen going dark, 5 to 6 seconds later (the RDK X3 is off about 7 seconds after
-                            the 5-second hold). Then switch the batteries off. Cutting the power while a computer is
+                        <li><strong>Switching off:</strong> "Shut down" on the touch panel's System page (or hold both
+                            buttons on the robot's body together for 5 seconds, when they are connected). The arm folds,
+                            the robot beeps, and both computers shut down. The fans and board lights stay on, so the best
+                            sign that it is done is the touch screen going dark, 5 to 6 seconds later (the RDK X3 is off
+                            about 7 seconds after the shutdown starts). Then switch the batteries off. Cutting the power while a computer is
                             running can damage its card.</li>
                         <li><strong>Batteries:</strong> the RDK X3 shows its battery on the OLED screen and on the
                             panel. The Jetson cannot measure its own battery: its battery lasts longer, so I
