@@ -144,8 +144,22 @@ nav_parent: capabilities.html
                     <h3 class="section-title">Touch Panel</h3>
                     <div class="max-w-4xl">
                         <p class="standard-text">
-                            A small touch screen on the robot shows what it is doing and lets you change things without a
-                            PC, a controller or a phone. It has four pages:
+                            A 5 inch touch screen on the robot shows what it is doing and lets you change things without a
+                            PC, a controller or a phone. Left alone, it shows one of two displays, chosen with its Eyes and
+                            HUD buttons:
+                        </p>
+                        <ul class="first-level">
+                            <li><strong>Eyes:</strong> the robot's face, two big compound eyes like a praying mantis's.
+                                Their pupils follow the vision target, and their mood follows the robot: listening while
+                                push-to-talk is held, speaking with the answer, happy when the target is reached, surprised
+                                when the lidar stops the robot or something goes wrong, sleepy when the battery is low.</li>
+                            <li><strong>HUD:</strong> the arm camera full screen, with the robot's data over it: an
+                                artificial horizon from the IMU, gauges for the battery and both processors, where the
+                                vision target is, a radar of the obstacles the lidar sees, and the voice as moving
+                                bars.</li>
+                        </ul>
+                        <p class="standard-text">
+                            A touch opens the app, which has four pages:
                         </p>
                         <ul class="first-level">
                             <li><strong>Status:</strong> mode, target, speed, battery, the state of the links between the
@@ -158,8 +172,11 @@ nav_parent: capabilities.html
                                 the robot, or shut it down.</li>
                         </ul>
                         <p class="standard-text">
-                            A STOP button, always visible, stops the wheels at once. On purpose, the panel cannot drive the
-                            wheels or the arm.
+                            A STOP button, always visible in the app, stops the wheels at once. On purpose, the panel cannot
+                            drive the wheels or the arm. After 20 seconds without a touch the app gives way to the eyes (or
+                            the HUD); after two minutes with no touch and nothing going on, the eyes close and the screen
+                            switches off, never in the autonomous mode. While the robot drafts, the
+                            <a href="drafting.html" class="standard-link">drafting screen</a> takes the place of the eyes.
                         </p>
                         <p class="standard-text">
                             The panel runs on the Jetson, and talks to the RDK X3 through two separate channels: one to the
