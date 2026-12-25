@@ -114,7 +114,7 @@ nav_parent: capabilities.html
                             <img loading="lazy" src="assets/hardware/vr_headset.png" alt="VR Headset" class="rounded-lg w-full h-auto max-h-[350px] object-contain">
                         </div>
                     </div>
-                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div class="overflow-hidden p-4">
                             <h4 class="element-title">VR control</h4>
                             <iframe loading="lazy"
@@ -132,6 +132,10 @@ nav_parent: capabilities.html
                             <img loading="lazy" src="assets/capabilities/screen_robot_app.png" alt="Mantis smartphone app - main control screen" class="rounded-lg w-full h-auto object-contain">
                         </div>
                         <div class="overflow-hidden p-4">
+                            <h4 class="element-title">Phone: lidar view</h4>
+                            <img loading="lazy" src="assets/capabilities/lidar_robot_app.png" alt="Mantis smartphone app - lidar view: a green radar with the robot at the centre, rings for the distance, and the walls around it drawn as dots" class="rounded-lg w-full h-auto object-contain">
+                        </div>
+                        <div class="overflow-hidden p-4">
                             <h4 class="element-title">Phone: settings menu</h4>
                             <img loading="lazy" src="assets/capabilities/menu_robot_app.png" alt="Mantis smartphone app - settings menu" class="rounded-lg w-full h-auto object-contain">
                         </div>
@@ -142,49 +146,68 @@ nav_parent: capabilities.html
                 <!-- Touch Panel -->
                 <section id="touch-panel" class="standard-section">
                     <h3 class="section-title">Touch Panel</h3>
-                    <div class="max-w-4xl">
-                        <p class="standard-text">
-                            A 5 inch touch screen on the robot shows what it is doing and lets you change things without a
-                            PC, a controller or a phone. Left alone, it shows one of two displays, chosen with its Eyes and
-                            HUD buttons:
-                        </p>
-                        <ul class="first-level">
-                            <li><strong>Eyes:</strong> the robot's face, two big compound eyes like a praying mantis's.
-                                Their pupils follow the vision target, and their mood follows the robot: listening while
-                                push-to-talk is held, speaking with the answer, happy when the target is reached, surprised
-                                when the lidar stops the robot or something goes wrong, sleepy when the battery is low.</li>
-                            <li><strong>HUD:</strong> the arm camera full screen, with the robot's data over it: an
-                                artificial horizon from the IMU, gauges for the battery and both processors, where the
-                                vision target is, a radar of the obstacles the lidar sees, and the voice as moving
-                                bars.</li>
-                        </ul>
-                        <p class="standard-text">
-                            A touch opens the app, which has five pages:
-                        </p>
-                        <ul class="first-level">
-                            <li><strong>Status:</strong> mode, target, speed, battery, the state of the links between the
-                                computers, and for both computers processor, memory, temperature, disk and network.</li>
-                            <li><strong>Controls:</strong> change target, vision model and speed, and switch the lidar,
-                                headlight, hotspot and app connection on and off.</li>
-                            <li><strong>Threads:</strong> every part of the robot's program (camera, controllers, links...),
-                                green, yellow or red, with the time since it last did something and its last error.</li>
-                            <li><strong>System:</strong> the latest lines of the program's log, restart the program, restart
-                                the robot, or shut it down.</li>
-                            <li><strong>Wi-Fi:</strong> connects both computers to a network: chosen from a list, typed in
-                                on an on-screen keyboard, or read from a Wi-Fi QR code shown to the arm camera.</li>
-                        </ul>
-                        <p class="standard-text">
-                            A STOP button, always visible in the app, stops the wheels at once. On purpose, the panel cannot
-                            drive the wheels or the arm. After 20 seconds without a touch the app gives way to the eyes (or
-                            the HUD); after two minutes with no touch and nothing going on, the eyes close and the screen
-                            switches off, never in the autonomous mode. While the robot drafts, the
-                            <a href="drafting.html" class="standard-link">drafting screen</a> takes the place of the eyes.
-                        </p>
-                        <p class="standard-text">
-                            The panel runs on the Jetson, and talks to the RDK X3 through two separate channels: one to the
-                            main program, and one to a tiny supervisor program that keeps working even when the main
-                            program has crashed. So even then the panel shows what went wrong, and can restart it.
-                        </p>
+                    <div class="grid md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-7">
+                            <p class="standard-text">
+                                A 5 inch touch screen on the robot shows what it is doing and lets you change things without a
+                                PC, a controller or a phone. Left alone, it shows one of two displays, chosen with its Eyes and
+                                HUD buttons:
+                            </p>
+                            <ul class="first-level">
+                                <li><strong>Eyes:</strong> the robot's face, two big compound eyes like a praying mantis's.
+                                    Their pupils follow the vision target, and their mood follows the robot: listening while
+                                    push-to-talk is held, speaking with the answer, happy when the target is reached, surprised
+                                    when the lidar stops the robot or something goes wrong, sleepy when the battery is low.</li>
+                                <li><strong>HUD:</strong> the arm camera full screen, with the robot's data over it: an
+                                    artificial horizon from the IMU, gauges for the battery and both processors, where the
+                                    vision target is, a radar of the obstacles the lidar sees, and the voice as moving
+                                    bars.</li>
+                            </ul>
+                            <p class="standard-text">
+                                A touch opens the app, which has five pages:
+                            </p>
+                            <ul class="first-level">
+                                <li><strong>Status:</strong> mode, target, speed, battery, the state of the links between the
+                                    computers, and for both computers processor, memory, temperature, disk and network.</li>
+                                <li><strong>Controls:</strong> change target, vision model and speed, and switch the lidar,
+                                    headlight, hotspot and app connection on and off.</li>
+                                <li><strong>Threads:</strong> every part of the robot's program (camera, controllers, links...),
+                                    green, yellow or red, with the time since it last did something and its last error.</li>
+                                <li><strong>System:</strong> the latest lines of the program's log, restart the program, restart
+                                    the robot, or shut it down.</li>
+                                <li><strong>Wi-Fi:</strong> connects both computers to a network: chosen from a list, typed in
+                                    on an on-screen keyboard, or read from a Wi-Fi QR code shown to the arm camera.</li>
+                            </ul>
+                            <p class="standard-text">
+                                A STOP button, always visible in the app, stops the wheels at once. On purpose, the panel cannot
+                                drive the wheels or the arm. After 20 seconds without a touch the app gives way to the eyes (or
+                                the HUD); after two minutes with no touch and nothing going on, the eyes close and the screen
+                                switches off, never in the autonomous mode. While the robot drafts, the
+                                <a href="drafting.html" class="standard-link">drafting screen</a> takes the place of the eyes.
+                            </p>
+                            <p class="standard-text">
+                                The panel runs on the Jetson, and talks to the RDK X3 through two separate channels: one to the
+                                main program, and one to a tiny supervisor program that keeps working even when the main
+                                program has crashed. So even then the panel shows what went wrong, and can restart it.
+                            </p>
+                        </div>
+                        <div class="md:col-span-5">
+                            <h4 class="element-title">The eyes during a conversation</h4>
+                            <iframe loading="lazy"
+                                    src="https://player.cloudinary.com/embed/?cloud_name=dywsmv4ow&public_id=christmas_voice_and_eyes_dn10na&profile=cld-default"
+                                    width="360"
+                                    height="640"
+                                    title="Mantis answers a spoken request in Italian, its eyes changing as it listens, thinks and speaks"
+                                    style="display: block; height: min(80vh, 640px); width: auto; max-width: 100%; aspect-ratio: 1080 / 1920; margin: 0 auto;"
+                                    allow="fullscreen; encrypted-media; gyroscope"
+                                    allowfullscreen
+                            ></iframe>
+                            <p class="standard-text mt-4">
+                                Waiting, listening, thinking and speaking. I ask, in Italian, for some Christmas wishes; the
+                                dialogue is in <a href="autonomy.html#voice-interaction" class="standard-link">Voice
+                                Interaction</a>. About 22 seconds of waiting are cut, and the robot's voice is made louder.
+                            </p>
+                        </div>
                     </div>
                     <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-8">
                         <div class="overflow-hidden p-4">
@@ -196,8 +219,8 @@ nav_parent: capabilities.html
                             <img loading="lazy" src="https://res.cloudinary.com/dywsmv4ow/image/upload/f_auto,q_auto,w_1200/v1796762606/IMG_20261207_212700010_HDR_p8cvcs_uchvlv.jpg" alt="Touch panel, Controls page: target, vision model and speed selectors, toggles for mode, headlight, lidar, hotspot and app connection, and the STOP button" class="rounded-lg w-full h-auto object-contain">
                         </div>
                         <div class="overflow-hidden p-4">
-                            <h4 class="element-title">Connected to the robot</h4>
-                            <img loading="lazy" src="https://res.cloudinary.com/dywsmv4ow/image/upload/f_auto,q_auto,w_1200/v1796762605/IMG_20261207_212653627_HDR_yp7xgs_ztxg4i.jpg" alt="The robot on its test stand, with the touch screen lying next to it, connected by cables" class="rounded-lg w-full h-auto object-contain">
+                            <h4 class="element-title">On the robot</h4>
+                            <img loading="lazy" src="https://res.cloudinary.com/dywsmv4ow/image/upload/c_crop,g_south,w_3072,h_2048,y_300/c_scale,w_1200/f_auto,q_auto/v1798240428/mantis_front_xyfmf8.jpg" alt="The touch screen mounted on the front of the robot, between the wheels, showing two green eyes that look to one side" class="rounded-lg w-full h-auto object-contain">
                         </div>
                     </div>
                 </section>
