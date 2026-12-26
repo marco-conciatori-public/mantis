@@ -16,7 +16,8 @@ if [ -n "${WSL_DISTRO_NAME:-}" ]; then
 fi
 
 # settings
-ROBOT_REPO="$HOME/GIT/yahboom_rdk_x3_robot"  # local clone, used when there is no _robot checkout
+# local clone, used when there is no _robot checkout: in GIT/, next to the folder that holds this site's
+ROBOT_REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)/GIT/yahboom_rdk_x3_robot"
 MAPS_IN_REPO="sunriseRobot/app_SunriseRobot/docs/maps"
 
 SITE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
