@@ -642,6 +642,10 @@ code.code-inline {
     padding: 0.15rem 0.4rem;
     border-radius: 2px;
     border: 1px solid var(--line);
+    /* a long path wraps instead of making a phone's page scroll sideways; each line keeps its own box */
+    overflow-wrap: break-word;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
 }
 pre.code-block {
     background: var(--ink);
@@ -663,6 +667,7 @@ div.cmd > pre.code-block { border-top-left-radius: 0; }
 span.cmd-where {
     display: block;
     width: fit-content;
+    overflow-wrap: anywhere;
     font-family: var(--font-mono);
     font-size: 0.72rem;
     font-weight: 600;
