@@ -4,10 +4,11 @@ description: A small robot with many capabilities, built as a personal project t
 
 # Absolute site URL (used to build canonical and social-share links).
 url: "https://marco-conciatori-public.github.io"
-# Served at the domain root (user page), so the path prefix is empty. Setting
-# this explicitly stops the github-metadata plugin from trying to resolve it
-# from the GitHub API, which fails the production build with no token.
-baseurl: ""
+# Project site of the repo "mantis", so it is served under /mantis/ (the domain
+# root is Marco's personal site). Setting this explicitly stops the
+# github-metadata plugin from trying to resolve it from the GitHub API, which
+# fails the production build with no token.
+baseurl: "/mantis"
 # Default preview image for link shares (1200x630 by Cloudinary: the whole robot, on the site's ink colour).
 og_image: "https://res.cloudinary.com/dywsmv4ow/image/upload/c_crop,g_north_west,w_3072,h_3260,x_0,y_350/w_1200,h_630,c_pad,b_rgb:181A15/f_jpg,q_auto/v1798240428/mantis_side_gsxe5w.jpg"
 

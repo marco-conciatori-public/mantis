@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local preview of the site, every step in one: serves it at http://localhost:4000/ with Jekyll (in WSL, where Ruby
+# Local preview of the site, every step in one: serves it at http://localhost:4000/mantis/ with Jekyll (in WSL, where Ruby
 # lives), opens it in the browser and reloads the page on every save. Meanwhile it rebuilds the Tailwind CSS on every
 # save, and maps/ when the robot repo's maps changed (build_maps.sh). npm install runs when it is needed. Ctrl+C, or
 # WebStorm's Stop button, stops it all.
@@ -16,7 +16,7 @@ LIVE_RELOAD=true    # false: reload the page by hand after a save
 BUILD_MAPS=true     # build_maps.sh rebuilds only when the maps changed; false skips it (e.g. no robot clone here)
 
 SITE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-URL="http://localhost:$PORT/"
+URL="http://localhost:$PORT/mantis/"  # the path is baseurl in _config.yml
 cd "$SITE"  # npm runs package.json's scripts, whose paths are relative, from here
 
 if [ -n "${WSL_DISTRO_NAME:-}" ]; then

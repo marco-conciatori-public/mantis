@@ -1,3 +1,3 @@
-Public site for my robot project, visible at https://marco-conciatori-public.github.io/
+Public site for my robot project, visible at https://marco-conciatori-public.github.io/mantis/
 
 Physical and hardware components, code, explanations etc...
