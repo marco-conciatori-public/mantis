@@ -15,3 +15,6 @@ _site/
 # Node / Tailwind: dependencies and the generated CSS (rebuilt by CI on every push)
 node_modules/
 assets/css/tailwind.css
+
+# Unused versions of the logo, kept on the PC only
+assets/all/robot_icon_[1-4].png
