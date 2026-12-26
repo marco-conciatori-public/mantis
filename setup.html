@@ -164,26 +164,27 @@ title: "Mantis - Setup"
 
                     <!-- big screens: the robot repo's interactive diagram itself (?embed: no title or page links;
                          it posts its height, main.js fits the frame to it). Small screens, where it does not
-                         fit: two of its views as pictures. -->
+                         fit: two of its views as pictures (the 40-pin one is further down, at every width). -->
                     <div class="hidden xl:block">
                         <p class="standard-text">
-                            The diagram is interactive: click a part marked "open" to go inside it (down to the
-                            connectors of each board), a part or a line for its details; the buttons switch kinds of
-                            wiring on and off (power, USB, I2C...).
+                            The diagram is interactive: click a part marked "open" to go inside it, down to every
+                            wire of the 40-pin header; click a part or a cable for its details. Inside, the buttons
+                            switch kinds of wiring on and off (power, USB, I2C...).
                         </p>
                         <iframe src="maps/robot_wiring.html?embed" title="Interactive wiring diagram of the robot" loading="lazy" data-autoheight class="block w-full h-[48rem] border-0"></iframe>
                         <p class="small-text">
-                            Drawings from the Yahboom manuals, plus Claude's for the parts they do not show. English
-                            only. <a href="maps/robot_wiring.html" class="standard-link">Open it on its own page</a>.
+                            Pictures from the Yahboom manuals and the makers' pages; the speaker, the headlight's LED
+                            strip, the router and the PC are similar products, not mine. English only.
+                            <a href="maps/robot_wiring.html" class="standard-link">Open it on its own page</a>.
                         </p>
                     </div>
                     <div class="xl:hidden">
                         <p class="standard-text">
-                            On a wider screen, here is an interactive diagram of all the connections, down to the
-                            connectors of each board. At this width, these are its two main views:
+                            On a wider screen, here is an interactive diagram of all the connections. At this width,
+                            these are its two main views; the 40-pin header is further down.
                         </p>
                         <figure class="mt-4">
-                            <a href="maps/robot_wiring.html#view=rdk_side"><img loading="lazy" src="maps/rendered/robot_wiring_rdk_side.png" alt="Wiring diagram of the robot's base: the 2S battery feeds the motor driver board, which drives the wheel motors and the arm and powers the RDK X3, the USB hub board and the headlight; the lidar, the Coral stick, the PS2 receiver and the ReSpeaker are on USB; the camera on the RDK X3's camera connector; the cooling HAT, OLED, buttons, LED and headlight on its 40-pin header" class="rounded-lg w-full h-auto"></a>
+                            <a href="maps/robot_wiring.html#view=rdk_side"><img loading="lazy" src="maps/rendered/robot_wiring_rdk_side.png" alt="Wiring diagram of the robot's base, around a picture of the RDK X3 with each cable on its connector: the 2S battery feeds the motor driver board, which drives the wheel motors and the arm and powers the RDK X3, the USB hub board and the headlight; the lidar, the Coral stick and the motor driver board go through the USB hub board to the USB 3 port; the PS2 receiver and the ReSpeaker are on the two USB 2 ports, the speaker on the ReSpeaker; the camera is on the camera connector; the cooling HAT, OLED, buttons, LED and headlight on the 40-pin header" class="rounded-lg w-full h-auto"></a>
                             <figcaption class="standard-text mt-2">The RDK X3 side, in the robot's base.</figcaption>
                         </figure>
                         <figure class="mt-6">
@@ -202,11 +203,13 @@ title: "Mantis - Setup"
                             <tr><td>2S LiPo battery (7.4 V)</td><td>ROS Expansion Board (powers the RDK X3 and everything on it)</td></tr>
                             <tr><td>3S LiPo battery (11.1 V)</td><td>Robotic Arm Expansion Board, through an extension cable (powers the Jetson, the arm camera and the touch screen)</td></tr>
                             <tr><td>Network cable</td><td>RDK X3 Ethernet port to Jetson Ethernet port, directly (no switch)</td></tr>
-                            <tr><td>ROS Expansion Board</td><td>RDK X3, USB (it appears as <code class="code-inline">/dev/ttyUSB0</code>); wheel motors</td></tr>
+                            <tr><td>ROS Expansion Board</td><td>USB hub board (it appears as <code class="code-inline">/dev/ttyUSB0</code> on the RDK X3); wheel motors</td></tr>
+                            <tr><td>USB hub board</td><td>USB 3 port of the RDK X3; takes its 5 V from the ROS Expansion Board</td></tr>
                             <tr><td>Front camera (IMX219)</td><td>RDK X3 camera connector (ribbon cable)</td></tr>
-                            <tr><td>Lidar (MS200)</td><td>its adapter board, then USB on the RDK X3</td></tr>
-                            <tr><td>PS2 controller receiver</td><td>USB on the RDK X3</td></tr>
-                            <tr><td>ReSpeaker Mic Array v2.0</td><td>USB on the RDK X3</td></tr>
+                            <tr><td>Lidar (MS200)</td><td>its adapter board, then the USB hub board</td></tr>
+                            <tr><td>Coral USB Accelerator</td><td>USB hub board</td></tr>
+                            <tr><td>PS2 controller receiver</td><td>USB 2 port of the RDK X3</td></tr>
+                            <tr><td>ReSpeaker Mic Array v2.0</td><td>the other USB 2 port of the RDK X3</td></tr>
                             <tr><td>Speakers</td><td>3.5 mm jack of the ReSpeaker</td></tr>
                             <tr><td>OLED screen</td><td>RDK X3 40-pin header, 6 wires on pins 1, 3, 5, 7, 9 and 11 (as in the Yahboom kit; see the drawing below)</td></tr>
                             <tr><td>Robotic arm</td><td>ROS Expansion Board, one 3-pin cable on its serial servo port (power and commands; not on the Robotic Arm Expansion Board as in the arm kit)</td></tr>
@@ -233,7 +236,7 @@ title: "Mantis - Setup"
                             <tr><td>18</td><td>red push button, other leg to GND</td><td>short press: next mode; long press: desktop on / off</td></tr>
                             <tr><td>13 / 15</td><td>red-green LED (green / red leg), common leg to GND</td><td>shows the robot's state (e.g. "thinking" in autonomous mode)</td></tr>
                             <tr><td>33</td><td>signal input of the MOSFET module that switches the headlight</td><td>headlight on / off</td></tr>
-                            <tr><td>GND</td><td>buttons, LED, MOSFET module</td><td></td></tr>
+                            <tr><td>6, 20, 14, 34 (GND)</td><td>blue button, red button, LED, MOSFET module, in this order</td><td>ground; any other GND pin works too</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -249,11 +252,12 @@ title: "Mantis - Setup"
                         only switches it.
                     </p>
                     <figure class="mt-6">
-                        <a href="maps/rendered/gpio_pin_connections_gpio_en.png"><img loading="lazy" src="maps/rendered/gpio_pin_connections_gpio_en.png" alt="Wiring drawing of the RDK X3 40-pin header: the two push buttons on pins 16 and 18 with ground on pins 6 and 20, the three-leg LED on pins 13, 14 and 15, the OLED screen on pins 1 to 11, and the headlight MOSFET trigger on pin 33" class="rounded-lg w-full h-auto"></a>
+                        <a href="maps/rendered/robot_wiring_pins.png"><img loading="lazy" src="maps/rendered/robot_wiring_pins.png" alt="Wiring drawing of the RDK X3 40-pin header, with the function of every pin: the two push buttons on pins 16 and 18 with ground on pins 6 and 20, the three-leg LED on pins 13, 14 and 15, the OLED screen on the odd pins 1 to 11, and the headlight MOSFET trigger on pin 33 with ground on pin 34" class="rounded-lg w-full h-auto"></a>
                         <figcaption class="standard-text mt-2">
-                            My connections. Also as an
-                            <a href="maps/gpio_pin_connections.html" class="standard-link">interactive page</a>, in
-                            English and Italian.
+                            My connections: a view of the
+                            <a href="maps/robot_wiring.html#view=pins" class="standard-link">interactive diagram</a>.
+                            There is also a simpler drawing
+                            <a href="maps/gpio_pin_connections.html?lang=it" class="standard-link">in Italian</a>.
                         </figcaption>
                     </figure>
                     <div class="mt-6 grid grid-cols-1 md:grid-cols-12 gap-8">
